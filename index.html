@@ -198,7 +198,7 @@ footer{color:var(--muted);font-size:.9rem;padding:1rem 0 2rem;text-align:center}
 <script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useMemo } = React;
-const STORE_KEY = "lms-react-v1";
+const STORE_KEY = "lms-react-v2";
 const VID_BBB1 = "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4";
 const VID_SINTEL1 = "https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4";
 const VID_JELLY1 = "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4";
@@ -251,7 +251,19 @@ function loadState() {
     if (!raw) return seedState();
     const parsed = JSON.parse(raw);
     if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.videos) || !Array.isArray(parsed.batches)) return seedState();
-    return { users: parsed.users, batches: parsed.batches, videos: parsed.videos, progress: parsed.progress || {}, currentUserId: parsed.currentUserId || null };
+    // Migrate old saved lessons: the old Google sample video URLs now return 403,
+    // and old 15-second durations were wrong. Replace them with the current seed URLs.
+    const videos = parsed.videos.map(function (v) {
+      const seed = SEED_VIDEOS.find(function (s) { return s.id === v.id; });
+      const fixed = Object.assign({}, v);
+      if (seed) {
+        if (!v.playbackUrl || v.playbackUrl.indexOf("storage.googleapis.com") !== -1 || v.playbackUrl.indexOf("gtv-videos-bucket") !== -1) fixed.playbackUrl = seed.playbackUrl;
+        if (v.duration === 15) fixed.duration = seed.duration;
+        if (!v.code) fixed.code = seed.code;
+      }
+      return fixed;
+    });
+    return { users: parsed.users, batches: parsed.batches, videos: videos, progress: parsed.progress || {}, currentUserId: parsed.currentUserId || null };
   } catch (e) { return seedState(); }
 }
 function fmt(s) { const n = Number(s) || 0; return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); }
