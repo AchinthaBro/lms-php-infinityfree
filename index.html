@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LMS — Python &amp; Java</title>
-<meta name="description" content="LMS for a beginner Python & Java course. Batch 01, 02 and 03. React-style single file, data saved only in this browser.">
+<title>Python &amp; Java Academy — Learn Python &amp; Java</title>
+<meta name="description" content="Learn Python & Java with structured video lessons. Batch 01, 02 and 03.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@ p{margin:.25rem 0 .75rem}button{font-family:inherit}
 
 /* ---- Header: deep navy, sticky, modern ---- */
 .site-header{background:rgba(11,18,32,.96);backdrop-filter:blur(12px);color:#F1F5F9;padding:.65rem 0;position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(255,255,255,.08)}
-.headwrap{max-width:1180px;margin:0 auto;padding:.25rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.headwrap{max-width:1280px;margin:0 auto;padding:.25rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
 .brand{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;letter-spacing:-.02em}
 .brand:hover{text-decoration:none}
 .brand-mark{width:2.35rem;height:2.35rem;border-radius:11px;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;box-shadow:0 4px 14px rgba(99,102,241,.45)}
@@ -47,7 +47,7 @@ p{margin:.25rem 0 .75rem}button{font-family:inherit}
 .who .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
 .who .btn.ghost:hover{background:rgba(255,255,255,.16)}
 
-.wrap{max-width:1180px;margin:0 auto;padding:1.25rem}
+.wrap{max-width:1280px;margin:0 auto;padding:1.25rem}
 .banner{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;color:#92400E;border-radius:var(--radius);padding:.85rem 1.1rem;margin:1rem 0;font-size:.95rem}
 .banner strong{color:#78350F}
 .notice{background:var(--grad-soft);border:1px solid #BFDBFE;color:var(--ink2);border-radius:var(--radius);padding:.85rem 1.1rem;margin:1rem 0}
@@ -125,6 +125,27 @@ label{font-weight:700;font-size:.9rem;display:block;color:var(--ink2)}
 .meta{font-size:.88rem;color:var(--muted)}
 .lesson .btn{margin-top:.35rem}
 
+/* ---- Thumbnails: code snippet tiles ---- */
+.thumb{height:172px;flex-direction:column;align-items:stretch;justify-content:space-between}
+.thumb-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;position:relative}
+.thumb-lang{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.thumb-dur{position:static}
+.thumb-code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86rem;line-height:1.45;background:rgba(11,18,32,.30);border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:.55rem .7rem;color:#fff;position:relative;white-space:pre-wrap;word-break:break-word}
+.thumb-bottom{display:flex;justify-content:space-between;align-items:center;position:relative}
+.thumb-num{font-size:1.45rem}
+.ring b{white-space:nowrap}
+.ring .meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.login-grid{display:grid;grid-template-columns:1fr;gap:1.5rem;align-items:start}
+@media(min-width:900px){.login-grid{grid-template-columns:1.05fr .95fr}}
+.login-features{display:grid;gap:.7rem;margin:1rem 0}
+.login-features .feat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem 1.05rem;box-shadow:var(--shadow)}
+.login-features .feat b{display:block}
+.login-features .feat span{color:var(--muted);font-size:.92rem}
+.demo-box{font-size:.88rem}
+.video-error{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B;border-radius:var(--radius);padding:1rem 1.1rem;margin:.75rem 0}
+.video-error b{color:#7F1D1D}
+.lesson p{overflow-wrap:break-word}
+
 /* ---- Login ---- */
 .login-hero{background:linear-gradient(120deg,#0B1220,#1E1B4B 50%,#1D4ED8);color:#fff;border-radius:20px;padding:1.7rem 1.8rem;margin:1rem 0;box-shadow:var(--shadow-lg)}
 .login-hero h1{color:#fff;margin:.3rem 0 .4rem}
@@ -178,7 +199,18 @@ footer{color:var(--muted);font-size:.9rem;padding:1rem 0 2rem;text-align:center}
 <script type="text/babel" data-presets="react">
 const { useState, useEffect, useMemo } = React;
 const STORE_KEY = "lms-react-v1";
-const SAMPLE = "https://storage.googleapis.com/gtv-videos-bucket/sample/";
+const VID_BBB1 = "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_1MB.mp4";
+const VID_SINTEL1 = "https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_1MB.mp4";
+const VID_JELLY1 = "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_1MB.mp4";
+const VID_FLOWER = "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4";
+const VID_BUNNYMOVIE = "https://media.w3.org/2010/05/bunny/movie.mp4";
+const VID_SINTELTRAILER = "https://media.w3.org/2010/05/sintel/trailer.mp4";
+const VID_BBB2 = "https://test-videos.co.uk/vids/bigbuckbunny/mp4/h264/720/Big_Buck_Bunny_720_10s_2MB.mp4";
+const VID_SINTEL2 = "https://test-videos.co.uk/vids/sintel/mp4/h264/720/Sintel_720_10s_2MB.mp4";
+const VID_JELLY2 = "https://test-videos.co.uk/vids/jellyfish/mp4/h264/720/Jellyfish_720_10s_2MB.mp4";
+const VID_BUNNYTRAILER = "https://media.w3.org/2010/05/bunny/trailer.mp4";
+const VID_MOVIE300 = "https://media.w3.org/2010/05/video/movie_300.mp4";
+const VID_SINTEL360 = "https://test-videos.co.uk/vids/sintel/mp4/h264/360/Sintel_360_10s_1MB.mp4";
 
 const SEED_BATCHES = [
   { id: 1, name: "Batch 01", slug: "batch-01", status: "active", description: "Python foundations for complete beginners: setup, variables, conditionals, loops and functions." },
@@ -187,22 +219,22 @@ const SEED_BATCHES = [
 ];
 
 const SEED_VIDEOS = [
-  { id: 1, batchId: 1, session: 1, title: "Welcome & How to Learn Programming", description: "Course overview, how the batches work, and how to get the most out of each lesson as a complete beginner.", language: "General", topic: "Introduction", duration: 596, status: "published", playbackUrl: SAMPLE + "BigBuckBunny.mp4" },
-  { id: 2, batchId: 1, session: 2, title: "Python Setup & Your First Program", description: "Install Python, open your editor, and run your first print(\"Hello, World!\") program.", language: "Python", topic: "Setup", duration: 653, status: "published", playbackUrl: SAMPLE + "ElephantsDream.mp4" },
-  { id: 3, batchId: 1, session: 3, title: "Variables, Data Types & Input", description: "Store values in variables, use strings, integers and floats, and read input from the user.", language: "Python", topic: "Variables", duration: 888, status: "published", playbackUrl: SAMPLE + "Sintel.mp4" },
-  { id: 4, batchId: 1, session: 4, title: "Conditionals: if / elif / else", description: "Make decisions in code with if, elif and else, comparison operators and boolean logic.", language: "Python", topic: "Conditionals", duration: 734, status: "published", playbackUrl: SAMPLE + "TearsOfSteel.mp4" },
-  { id: 5, batchId: 1, session: 5, title: "Loops: for & while", description: "Repeat work with for loops over ranges and lists, and while loops with a stopping condition.", language: "Python", topic: "Loops", duration: 596, status: "published", playbackUrl: SAMPLE + "SubaruOutbackOnStreetAndDirt.mp4" },
-  { id: 6, batchId: 1, session: 6, title: "Functions & Reusable Code", description: "Define functions with parameters and return values so you can reuse code instead of repeating it.", language: "Python", topic: "Functions", duration: 15, status: "published", playbackUrl: SAMPLE + "ForBiggerBlazes.mp4" },
-  { id: 7, batchId: 2, session: 1, title: "Java Setup & Your First Java Program", description: "Install the JDK, set up your editor, and write, compile and run your first Hello World program in Java.", language: "Java", topic: "Setup", duration: 596, status: "published", playbackUrl: SAMPLE + "BigBuckBunny.mp4" },
-  { id: 8, batchId: 2, session: 2, title: "Java Variables, Types & Operators", description: "Declare variables in Java, use int, double, boolean and String, and work with arithmetic operators.", language: "Java", topic: "Variables", duration: 653, status: "published", playbackUrl: SAMPLE + "ElephantsDream.mp4" },
-  { id: 9, batchId: 2, session: 3, title: "Java Conditionals & Loops", description: "Control flow in Java: if / else if / else, switch, for loops and while loops.", language: "Java", topic: "Control Flow", duration: 888, status: "published", playbackUrl: SAMPLE + "Sintel.mp4" },
-  { id: 10, batchId: 2, session: 4, title: "Java Arrays & Strings", description: "Store many values in arrays, loop over them, and manipulate text with String methods.", language: "Java", topic: "Arrays", duration: 734, status: "published", playbackUrl: SAMPLE + "TearsOfSteel.mp4" },
-  { id: 11, batchId: 2, session: 5, title: "Python vs Java: Same Logic, Different Syntax", description: "Take the same small programs and write them in both Python and Java, side by side, to see what changes and what stays the same.", language: "General", topic: "Comparison", duration: 596, status: "published", playbackUrl: SAMPLE + "SubaruOutbackOnStreetAndDirt.mp4" },
-  { id: 12, batchId: 2, session: 6, title: "Mini Project: Number Guessing Game in Python & Java", description: "Build a complete number guessing game in Python, then rebuild it in Java: input, loops, conditionals and random numbers.", language: "General", topic: "Mini Project", duration: 15, status: "published", playbackUrl: SAMPLE + "ForBiggerFun.mp4" },
-  { id: 13, batchId: 3, session: 1, title: "OOP in Python: Classes & Objects", description: "Model real things with classes and objects: attributes, methods and __init__ in Python.", language: "Python", topic: "OOP", duration: 596, status: "draft", playbackUrl: SAMPLE + "BigBuckBunny.mp4" },
-  { id: 14, batchId: 3, session: 2, title: "OOP in Java: Classes, Constructors & Methods", description: "Build classes in Java: fields, constructors, getters/setters and methods, and create objects with new.", language: "Java", topic: "OOP", duration: 653, status: "draft", playbackUrl: SAMPLE + "ElephantsDream.mp4" },
-  { id: 15, batchId: 3, session: 3, title: "Inheritance & Polymorphism", description: "Reuse code with inheritance in Python and Java, override methods, and use polymorphism to treat objects generically.", language: "General", topic: "OOP", duration: 888, status: "draft", playbackUrl: SAMPLE + "Sintel.mp4" },
-  { id: 16, batchId: 3, session: 4, title: "Files: Reading & Writing Text Files", description: "Open, read and write text files in Python and Java, handle paths safely, and close files properly.", language: "General", topic: "Files", duration: 734, status: "draft", playbackUrl: SAMPLE + "TearsOfSteel.mp4" }
+  { id: 1, batchId: 1, session: 1, title: "Welcome & How to Learn Programming", description: "Course overview, how the batches work, and how to get the most out of each lesson as a complete beginner.", language: "General", topic: "Introduction", duration: 596, status: "published", playbackUrl: VID_BBB1, code: 'print("Welcome!")' },
+  { id: 2, batchId: 1, session: 2, title: "Python Setup & Your First Program", description: "Install Python, open your editor, and run your first print(\"Hello, World!\") program.", language: "Python", topic: "Setup", duration: 653, status: "published", playbackUrl: VID_SINTEL1, code: 'print("Hello, World!")' },
+  { id: 3, batchId: 1, session: 3, title: "Variables, Data Types & Input", description: "Store values in variables, use strings, integers and floats, and read input from the user.", language: "Python", topic: "Variables", duration: 888, status: "published", playbackUrl: VID_JELLY1, code: 'name = "Achintha"' },
+  { id: 4, batchId: 1, session: 4, title: "Conditionals: if / elif / else", description: "Make decisions in code with if, elif and else, comparison operators and boolean logic.", language: "Python", topic: "Conditionals", duration: 734, status: "published", playbackUrl: VID_FLOWER, code: 'if score >= 50:' },
+  { id: 5, batchId: 1, session: 5, title: "Loops: for & while", description: "Repeat work with for loops over ranges and lists, and while loops with a stopping condition.", language: "Python", topic: "Loops", duration: 596, status: "published", playbackUrl: VID_BUNNYMOVIE, code: 'for i in range(5):' },
+  { id: 6, batchId: 1, session: 6, title: "Functions & Reusable Code", description: "Define functions with parameters and return values so you can reuse code instead of repeating it.", language: "Python", topic: "Functions", duration: 915, status: "published", playbackUrl: VID_SINTELTRAILER, code: 'def greet(name):' },
+  { id: 7, batchId: 2, session: 1, title: "Java Setup & Your First Java Program", description: "Install the JDK, set up your editor, and write, compile and run your first Hello World program in Java.", language: "Java", topic: "Setup", duration: 596, status: "published", playbackUrl: VID_BBB2, code: 'public static void main' },
+  { id: 8, batchId: 2, session: 2, title: "Java Variables, Types & Operators", description: "Declare variables in Java, use int, double, boolean and String, and work with arithmetic operators.", language: "Java", topic: "Variables", duration: 653, status: "published", playbackUrl: VID_SINTEL2, code: 'int age = 18;' },
+  { id: 9, batchId: 2, session: 3, title: "Java Conditionals & Loops", description: "Control flow in Java: if / else if / else, switch, for loops and while loops.", language: "Java", topic: "Control Flow", duration: 888, status: "published", playbackUrl: VID_JELLY2, code: 'if (score >= 50) {' },
+  { id: 10, batchId: 2, session: 4, title: "Java Arrays & Strings", description: "Store many values in arrays, loop over them, and manipulate text with String methods.", language: "Java", topic: "Arrays", duration: 734, status: "published", playbackUrl: VID_BUNNYTRAILER, code: 'int[] marks = {90, 85};' },
+  { id: 11, batchId: 2, session: 5, title: "Python vs Java: Same Logic, Different Syntax", description: "Take the same small programs and write them in both Python and Java, side by side, to see what changes and what stays the same.", language: "General", topic: "Comparison", duration: 596, status: "published", playbackUrl: VID_MOVIE300, code: 'print("Hello")  // System.out.println("Hello");' },
+  { id: 12, batchId: 2, session: 6, title: "Mini Project: Number Guessing Game in Python & Java", description: "Build a complete number guessing game in Python, then rebuild it in Java: input, loops, conditionals and random numbers.", language: "General", topic: "Mini Project", duration: 915, status: "published", playbackUrl: VID_SINTEL360, code: 'while guess != secret:' },
+  { id: 13, batchId: 3, session: 1, title: "OOP in Python: Classes & Objects", description: "Model real things with classes and objects: attributes, methods and __init__ in Python.", language: "Python", topic: "OOP", duration: 596, status: "draft", playbackUrl: VID_JELLY1, code: 'class Student:' },
+  { id: 14, batchId: 3, session: 2, title: "OOP in Java: Classes, Constructors & Methods", description: "Build classes in Java: fields, constructors, getters/setters and methods, and create objects with new.", language: "Java", topic: "OOP", duration: 653, status: "draft", playbackUrl: VID_SINTEL1, code: 'class Student {' },
+  { id: 15, batchId: 3, session: 3, title: "Inheritance & Polymorphism", description: "Reuse code with inheritance in Python and Java, override methods, and use polymorphism to treat objects generically.", language: "General", topic: "OOP", duration: 888, status: "draft", playbackUrl: VID_BBB1, code: 'class Dog extends Animal' },
+  { id: 16, batchId: 3, session: 4, title: "Files: Reading & Writing Text Files", description: "Open, read and write text files in Python and Java, handle paths safely, and close files properly.", language: "General", topic: "Files", duration: 734, status: "draft", playbackUrl: VID_FLOWER, code: 'with open("notes.txt") as f:' }
 ];
 
 const SEED_USERS = [
@@ -246,7 +278,7 @@ function ProgressRing(props) {
         <circle cx="32" cy="32" r={r} fill="none" stroke="url(#ringGrad)" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 32 32)" />
         <text x="32" y="36" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f2040">{pct}%</text>
       </svg>
-      <div><b>{props.done} / {props.total} completed</b><div className="meta">{props.label || ""}</div></div>
+      <div><b>{props.done} of {props.total}</b><div className="meta">completed · {props.label || ""}</div></div>
     </div>
   );
 }
@@ -257,9 +289,9 @@ function LessonCard(props) {
   return (
     <article className="lesson">
       <div className={"thumb " + thumbClass}>
-        <span className="thumb-num">{String(lesson.session).padStart(2, "0")}</span>
-        <span className="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#fff" /></svg></span>
-        <span className="thumb-dur">{fmt(lesson.duration)}</span>
+        <div className="thumb-top"><span className="thumb-lang">{lesson.language}</span><span className="thumb-dur">{fmt(lesson.duration)}</span></div>
+        <div className="thumb-code">{lesson.code || ""}</div>
+        <div className="thumb-bottom"><span className="thumb-num">Lesson {lesson.session}</span><span className="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#fff" /></svg></span></div>
       </div>
       <div className="lesson-body">
         <div>
@@ -269,7 +301,7 @@ function LessonCard(props) {
         </div>
         <h3>Lesson {lesson.session} — {lesson.title}</h3>
         <p>{lesson.description}</p>
-        <div className="meta">{batchName} · {fmt(lesson.duration)} · Sample video</div>
+        <div className="meta">{batchName} · {fmt(lesson.duration)}</div>
         <button className="btn" type="button" onClick={function () { props.onPlay(lesson); }}>Play lesson</button>
       </div>
     </article>
@@ -288,7 +320,7 @@ function Login(props) {
   function submitLogin(e) {
     e.preventDefault(); setError(""); setInfo("");
     const found = props.users.find(function (u) { return u.email.toLowerCase() === email.trim().toLowerCase(); });
-    if (!found || found.password !== password) { setError("Wrong email or password. Use a demo account below, or register as a student."); return; }
+    if (!found || found.password !== password) { setError("Wrong email or password. Try one of the accounts in Try the demo below, or register as a student."); return; }
     props.onLogin(found.id);
   }
   function submitRegister(e) {
@@ -305,15 +337,22 @@ function Login(props) {
   }
   return (
     <div className="wrap">
-      <div className="banner"><strong>React demo on GitHub Pages</strong> — data is saved only in this browser (localStorage). No server, no shared database. A student on another phone will not see your progress or your new videos.</div>
+      <div className="login-grid">
+      <div>
       <div className="login-hero">
-        <div className="hero-eyebrow">Python &amp; Java · Beginner course</div>
-        <h1>Learn to code, one lesson at a time.</h1>
+        <div className="hero-eyebrow">Python &amp; Java Academy</div>
+        <h1>Learn Python &amp; Java with structured video lessons.</h1>
         <p>Batch-based video lessons for complete beginners — Python foundations, Java, and object-oriented programming.</p>
         <div className="hero-stats"><div><b>16</b><span>lessons</span></div><div><b>3</b><span>batches</span></div><div><b>13</b><span>published</span></div></div>
       </div>
+      <div className="login-features">
+        <div className="feat"><b>Structured batches</b><span>Follow Batch 01, 02 and 03 in order, from your first program to object-oriented programming.</span></div>
+        <div className="feat"><b>Learn by watching</b><span>Every lesson is a video lesson with a playlist, so you can pause, rewatch and pick up where you left off.</span></div>
+        <div className="feat"><b>Track your progress</b><span>Mark lessons complete and see your progress for each batch at a glance.</span></div>
+      </div>
       <p className="muted">Students only see lessons from batches they are enrolled in.</p>
-      <div className="card" style={{ maxWidth: 560 }}>
+      </div>
+      <div className="card">
         <div className="tabs">
           <button className={"tab" + (mode === "login" ? " active" : "")} type="button" onClick={function () { setMode("login"); setError(""); }}>Log in</button>
           <button className={"tab" + (mode === "register" ? " active" : "")} type="button" onClick={function () { setMode("register"); setError(""); }}>Register as student</button>
@@ -344,14 +383,15 @@ function Login(props) {
           </form>
         )}
         <div className="demo-box">
-          <b>Demo accounts</b><br />
-          Admin — <code>admin@lms.local</code> / <code>admin123</code> (Achintha Udan)<br />
-          Student — <code>student@lms.local</code> / <code>student123</code> (Demo Student, Batch 01)<br />
+          <b>Try the demo</b><br />
+          Admin — <code>admin@lms.local</code> / <code>admin123</code><br />
+          Student — <code>student@lms.local</code> / <code>student123</code><br />
           <div style={{ display: "flex", gap: ".5rem", marginTop: ".5rem", flexWrap: "wrap" }}>
             <button className="btn ghost small" type="button" onClick={function () { fillDemo("admin"); }}>Fill admin login</button>
             <button className="btn ghost small" type="button" onClick={function () { fillDemo("student"); }}>Fill student login</button>
           </div>
         </div>
+      </div>
       </div>
     </div>
   );
@@ -443,10 +483,13 @@ function StudentCourse(props) {
 function Player(props) {
   const user = props.user, lesson = props.lesson;
   const allowed = canWatch(user, lesson);
+  const [videoError, setVideoError] = useState(false);
+  const [retry, setRetry] = useState(0);
   const playlist = useMemo(function () {
     if (!lesson) return [];
     return props.videos.filter(function (v) { return v.batchId === lesson.batchId && (user.role === "admin" || v.status === "published"); }).sort(function (a, b) { return a.session - b.session; });
   }, [lesson && lesson.id, props.videos]);
+  useEffect(function () { setVideoError(false); }, [lesson ? lesson.id : null]);
   if (!lesson) {
     return (<div className="wrap"><div className="card"><h2>No lesson selected</h2><p>Pick a lesson from My Course first.</p><button className="btn" type="button" onClick={props.onBack}>Back to course</button></div></div>);
   }
@@ -472,17 +515,21 @@ function Player(props) {
       <div className="card player" style={{ marginTop: "1rem" }}>
         <h1>Lesson {lesson.session} — {lesson.title}</h1>
         <p className="meta">{batch.name || ""} · {lesson.language} · {lesson.topic} · {fmt(lesson.duration)} · {lesson.status}</p>
-        <video key={lesson.id} controls playsInline preload="metadata" src={lesson.playbackUrl} onEnded={function () { props.onComplete(lesson.id); }}></video>
+        {videoError ? (
+          <div className="video-error"><b>This preview video could not be loaded.</b><br />Check your connection and try again.<div style={{ marginTop: ".6rem" }}><button className="btn small" type="button" onClick={function () { setVideoError(false); setRetry(function (r) { return r + 1; }); }}>Try loading the video again</button></div></div>
+        ) : (
+          <video key={lesson.id + ":" + retry} controls playsInline preload="metadata" src={lesson.playbackUrl} onError={function () { setVideoError(true); }} onEnded={function () { props.onComplete(lesson.id); }}></video>
+        )}
         <div className="progress-track light" style={{ marginTop: ".7rem" }}><div className="progress-fill" style={{ width: (playlist.length ? Math.round((playlist.filter(function (v) { return props.progress[user.id + ":" + v.id]; }).length / playlist.length) * 100) : 0) + "%" }}></div></div>
         <p className="meta">{playlist.filter(function (v) { return props.progress[user.id + ":" + v.id]; }).length} of {playlist.length} lessons in this batch complete</p>
         <p>{lesson.description}</p>
-        <p className="meta">Sample video — replace the playback URL with the real lesson recording in Admin &gt; Videos.</p>
+        <p className="meta">Watch, then mark the lesson complete to track your progress.</p>
         <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
           <button className="btn" type="button" disabled={!prev} onClick={function () { if (prev) props.onPlay(prev); }}>Previous lesson</button>
           <button className="btn" type="button" disabled={!next} onClick={function () { if (next) props.onPlay(next); }}>Next lesson</button>
           <button className="btn ghost" type="button" onClick={function () { props.onToggleComplete(lesson.id); }}>{done ? "Mark as not completed" : "Mark complete"}</button>
         </div>
-        {done ? <div className="okmsg">Completed — saved in this browser.</div> : null}
+        {done ? <div className="okmsg">Completed.</div> : null}
         <h2 style={{ marginTop: "1rem" }}>Playlist — {batch.name || ""}</h2>
         {playlist.length ? (
           <ul className="playlist">
@@ -560,12 +607,12 @@ function Admin(props) {
     setStuName(""); setStuEmail(""); setStuPass(""); setMsg("Student created and enrolled.");
   }
   function resetDemo() {
-    if (window.confirm("Reset all demo data? This restores the 16 seed lessons, the 3 batches and the 2 demo accounts, and clears all progress.")) props.onReset();
+    if (window.confirm("Reset all course data? This restores the 16 seed lessons, the 3 batches and the admin and student accounts, and clears all progress.")) props.onReset();
   }
   return (
     <div className="wrap">
       <h1>Admin dashboard</h1>
-      <p className="muted">Manage batches, videos and students. Changes are saved in this browser only.</p>
+      <p className="muted">Manage batches, videos and students.</p>
       <div className="stats">
         <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none" /></svg></span><b>{published}</b><span>Published lessons</span></div>
         <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg></span><b>{drafts}</b><span>Draft lessons</span></div>
@@ -726,9 +773,9 @@ function Admin(props) {
       ) : null}
 
       <div className="card">
-        <h2>Reset demo data</h2>
-        <p>Restore the 16 seed lessons, 3 batches and 2 demo accounts, and clear all progress. Use this if the demo data gets messy.</p>
-        <button className="btn danger" type="button" onClick={resetDemo}>Reset demo data</button>
+        <h2>Reset course data</h2>
+        <p>Restore the 16 seed lessons, 3 batches, and the admin and student accounts, and clear all progress.</p>
+        <button className="btn danger" type="button" onClick={resetDemo}>Reset course data</button>
       </div>
     </div>
   );
@@ -823,9 +870,9 @@ function App() {
   if (!currentUser) {
     return (
       <div>
-        <header className="site-header"><div className="headwrap"><span className="brand">LMS <span>Python &amp; Java</span></span></div></header>
+        <header className="site-header"><div className="headwrap"><span className="brand">Python &amp; Java <span>Academy</span></span></div></header>
         <Login users={state.users} batches={state.batches} onLogin={login} onRegister={register} />
-        <footer className="wrap">React-style LMS, one file, no server. Code: github.com/AchinthaBro/lms-php-infinityfree</footer>
+        <footer className="wrap">© 2026 Python &amp; Java Academy · Learn Python &amp; Java with structured video lessons.</footer>
       </div>
     );
   }
@@ -833,7 +880,7 @@ function App() {
     <div>
       <header className="site-header">
         <div className="headwrap">
-          <span className="brand">LMS <span>Python &amp; Java</span></span>
+          <span className="brand">Python &amp; Java <span>Academy</span></span>
           <div className="who">
             <span><b>{currentUser.name}</b> · {currentUser.role}</span>
             {currentUser.role === "admin" ? <button className="btn ghost small" type="button" onClick={function () { setView("admin"); setPlayingId(null); }}>Admin</button> : null}
@@ -842,7 +889,6 @@ function App() {
           </div>
         </div>
       </header>
-      <div className="wrap"><div className="banner"><strong>React demo on GitHub Pages</strong> — data is saved only in this browser (localStorage). No server, no shared database.</div></div>
       {view === "player" ? (
         <Player user={currentUser} lesson={playing} videos={state.videos} batches={state.batches} progress={state.progress} onBack={function () { setView(currentUser.role === "admin" ? "admin" : "course"); setPlayingId(null); }} onPlay={play} onComplete={markComplete} onToggleComplete={toggleComplete} />
       ) : view === "admin" && currentUser.role === "admin" ? (
@@ -850,7 +896,7 @@ function App() {
       ) : (
         <StudentCourse user={currentUser} batches={state.batches} videos={state.videos} progress={state.progress} onPlay={play} />
       )}
-      <footer className="wrap">React-style LMS, one file, no server. Sample videos are public Google sample clips, to be replaced with real lesson recordings.</footer>
+      <footer className="wrap">© 2026 Python &amp; Java Academy · Learn Python &amp; Java with structured video lessons.</footer>
     </div>
   );
 }
