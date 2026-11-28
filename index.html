@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LMS — Python &amp; Java | Static Demo</title>
+<meta name="description" content="Static demo of the LMS for a beginner Python & Java course. Batch 01, 02 and 03 lessons, sample videos only — no login or database.">
+<style>
+:root{--bg:#eef2f7;--surface:#fff;--ink:#0f2040;--muted:#5b6b82;--border:#dbe3ee;--accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#dbeafe;--success:#15803d;--success-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--accent)}header{background:linear-gradient(135deg,#0f2040,#16305e 70%,#1e3a6e);color:#f1f5f9;padding:.7rem 0;position:sticky;top:0;z-index:30}
+.wrap{max-width:1120px;margin:0 auto;padding:1rem}.headwrap{max-width:1120px;margin:0 auto;padding:.25rem 1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}.brand span{color:#93c5fd}
+.badge{display:inline-block;background:#f59e0b;color:#0f2040;font-weight:800;font-size:.75rem;border-radius:999px;padding:.2rem .6rem;text-transform:uppercase;letter-spacing:.04em}
+.notice{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0}
+.notice strong{color:#78350f}
+h1{font-size:1.6rem;margin:.5rem 0 .2rem}h2{font-size:1.25rem;margin:0}.muted{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:1rem 0}
+@media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;box-shadow:0 1px 3px rgba(15,32,64,.1)}
+.stat b{font-size:1.5rem;display:block}.stat span{color:var(--muted);font-size:.9rem}
+.tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
+.tab{border:1px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:.6rem 1rem;font-size:1rem;cursor:pointer;min-height:44px}
+.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.controls input,.controls select{flex:1;min-width:160px;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr;gap:.9rem}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:0 1px 3px rgba(15,32,64,.1);display:flex;flex-direction:column;gap:.5rem}
+.card h3{margin:0;font-size:1.05rem}.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:.15rem .6rem;font-size:.8rem;font-weight:700}
+.chip.draft{background:var(--warn-bg);color:var(--warn)}.chip.done{background:var(--success-bg);color:var(--success)}
+.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.meta{font-size:.88rem;color:var(--muted)}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.65rem 1rem;font-size:1rem;cursor:pointer;min-height:44px;font-weight:700}
+.btn:hover{background:var(--accent-dark)}.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--border)}
+.player{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin:1rem 0;box-shadow:0 1px 3px rgba(15,32,64,.1)}
+.player video{width:100%;border-radius:10px;background:#000;display:block}
+.playlist{list-style:none;margin:.75rem 0 0;padding:0}.playlist li{padding:.55rem .2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.playlist button{background:none;border:0;color:var(--accent);font-size:1rem;cursor:pointer;text-align:left;padding:0}
+footer{color:var(--muted);font-size:.9rem;padding:1rem 0 2rem}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header><div class="headwrap"><a class="brand" href="#">LMS <span>Python &amp; Java</span></a><span class="badge">Static demo</span></div></header>
+<main class="wrap">
+<div class="notice"><strong>Demo only — no login, no database.</strong> This is a static preview on GitHub Pages. Click a lesson to play its sample video. Progress is saved only in this browser. The real LMS (login, enrolment, batch isolation) needs PHP + MySQL.</div>
+<h1>My Course — demo</h1>
+<p class="muted">Beginner Python &amp; Java. Batch 01, Batch 02 and Batch 03. Students in the real LMS only see lessons from batches they are enrolled in.</p>
+<div class="stats">
+<div class="stat"><b>13</b><span>Published lessons</span></div>
+<div class="stat"><b>4</b><span>Draft lessons</span></div>
+<div class="stat"><b>3</b><span>Batches</span></div>
+<div class="stat"><b id="doneCount">0 / 12</b><span>Completed (this browser)</span></div>
+</div>
+
+<section class="player hidden" id="playerBox" aria-live="polite">
+<h2 id="playerTitle"></h2>
+<p class="muted" id="playerMeta"></p>
+<video id="videoEl" controls playsinline preload="metadata"></video>
+<p id="playerDesc"></p>
+<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" id="completeBtn">Mark complete</button><button class="btn ghost" id="closePlayer">Close player</button></div>
+<h3 style="margin-top:1rem">Playlist — this batch</h3>
+<ul class="playlist" id="playlist"></ul>
+</section>
+
+<div class="tabs" role="tablist" aria-label="Batches">
+<button class="tab active" data-batch="1">Batch 01 · Python</button>
+<button class="tab" data-batch="2">Batch 02 · Java + Python</button>
+<button class="tab" data-batch="3">Batch 03 · OOP &amp; Files</button>
+</div>
+<div class="controls">
+<input id="search" type="search" placeholder="Search lessons…" aria-label="Search lessons">
+<select id="lang" aria-label="Language"><option value="">All languages</option><option>Python</option><option>Java</option><option>General</option></select>
+</div>
+<p class="muted" id="countLine"></p>
+<div class="grid" id="grid"></div>
+
+<h2 style="margin-top:2rem">What the real LMS adds</h2>
+<div class="card"><p>Admin dashboard to add / edit / publish videos, create students and grant batch access · Student login and enrolment · Strict batch isolation (a Batch 01 student cannot open a Batch 02 lesson) · Safe player that hides the real video URL · Watch progress saved per student.</p></div>
+</main>
+<footer class="wrap">Static demo · Code: <a href="https://github.com/AchinthaBro/lms-php-infinityfree">github.com/AchinthaBro/lms-php-infinityfree</a> · Sample videos are public Google sample clips, to be replaced with real lesson recordings.</footer>
+<script>
+const LESSONS=[
+{id:1,batch:1,n:1,title:"Welcome & How to Learn Programming",desc:"Course overview, how the batches work, and how to get the most out of each lesson as a complete beginner.",lang:"General",topic:"Introduction",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
+{id:2,batch:1,n:2,title:"Python Setup & Your First Program",desc:"Install Python, open your editor, and run your first print(\"Hello, World!\") program.",lang:"Python",topic:"Setup",dur:653,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
+{id:3,batch:1,n:3,title:"Variables, Data Types & Input",desc:"Store values in variables, use strings, integers and floats, and read input from the user.",lang:"Python",topic:"Variables",dur:888,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
+{id:4,batch:1,n:4,title:"Conditionals: if / elif / else",desc:"Make decisions in code with if, elif and else, comparison operators and boolean logic.",lang:"Python",topic:"Conditionals",dur:734,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"},
+{id:5,batch:1,n:5,title:"Loops: for & while",desc:"Repeat work with for loops over ranges and lists, and while loops with a stopping condition.",lang:"Python",topic:"Loops",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"},
+{id:6,batch:1,n:6,title:"Functions & Reusable Code",desc:"Define functions with parameters and return values so you can reuse code instead of repeating it.",lang:"Python",topic:"Functions",dur:15,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
+{id:7,batch:2,n:1,title:"Java Setup & Your First Java Program",desc:"Install the JDK, set up your editor, and write, compile and run your first Hello World program in Java.",lang:"Java",topic:"Setup",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
+{id:8,batch:2,n:2,title:"Java Variables, Types & Operators",desc:"Declare variables in Java, use int, double, boolean and String, and work with arithmetic operators.",lang:"Java",topic:"Variables",dur:653,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
+{id:9,batch:2,n:3,title:"Java Conditionals & Loops",desc:"Control flow in Java: if / else if / else, switch, for loops and while loops.",lang:"Java",topic:"Control Flow",dur:888,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
+{id:10,batch:2,n:4,title:"Java Arrays & Strings",desc:"Store many values in arrays, loop over them, and manipulate text with String methods.",lang:"Java",topic:"Arrays",dur:734,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"},
+{id:11,batch:2,n:5,title:"Python vs Java: Same Logic, Different Syntax",desc:"Take the same small programs and write them in both Python and Java, side by side, to see what changes and what stays the same.",lang:"General",topic:"Comparison",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"},
+{id:12,batch:2,n:6,title:"Mini Project: Number Guessing Game in Python & Java",desc:"Build a complete number guessing game in Python, then rebuild it in Java: input, loops, conditionals and random numbers.",lang:"General",topic:"Mini Project",dur:15,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
+{id:13,batch:3,n:1,title:"OOP in Python: Classes & Objects",desc:"Model real things with classes and objects: attributes, methods and __init__ in Python.",lang:"Python",topic:"OOP",dur:596,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
+{id:14,batch:3,n:2,title:"OOP in Java: Classes, Constructors & Methods",desc:"Build classes in Java: fields, constructors, getters/setters and methods, and create objects with new.",lang:"Java",topic:"OOP",dur:653,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
+{id:15,batch:3,n:3,title:"Inheritance & Polymorphism",desc:"Reuse code with inheritance in Python and Java, override methods, and use polymorphism to treat objects generically.",lang:"General",topic:"OOP",dur:888,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
+{id:16,batch:3,n:4,title:"Files: Reading & Writing Text Files",desc:"Open, read and write text files in Python and Java, handle paths safely, and close files properly.",lang:"General",topic:"Files",dur:734,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"}
+];
+let batch=1, current=null;
+const done=new Set(JSON.parse(localStorage.getItem("lms-demo-done")||"[]"));
+function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function render(){
+  const q=document.getElementById("search").value.toLowerCase();
+  const lang=document.getElementById("lang").value;
+  const list=LESSONS.filter(l=>l.batch===batch && (!lang||l.lang===lang) && (!q||(l.title+" "+l.desc+" "+l.topic).toLowerCase().includes(q)));
+  document.getElementById("countLine").textContent=list.length+" lesson"+(list.length===1?"":"s")+" in Batch 0"+batch+(batch===3?" — drafts, not yet published":"");
+  document.getElementById("grid").innerHTML=list.map(l=>`<article class="card"><div><span class="chip">${l.lang}</span> <span class="chip ${l.status==="draft"?"draft":""}">${l.status}</span> ${done.has(l.id)?'<span class="chip done">Completed</span>':""}</div><h3>Lesson ${l.n} — ${l.title}</h3><p>${l.desc}</p><div class="meta">${l.topic} · ${fmt(l.dur)} · Sample video</div><button class="btn" data-play="${l.id}">Play lesson</button></article>`).join("")||"<p>No lessons match.</p>";
+  const pub=LESSONS.filter(l=>l.status==="published"&&done.has(l.id)).length;
+  document.getElementById("doneCount").textContent=pub+" / 12";
+}
+function play(id){
+  const l=LESSONS.find(x=>x.id===id); if(!l) return; current=l;
+  document.getElementById("playerBox").classList.remove("hidden");
+  document.getElementById("playerTitle").textContent="Lesson "+l.n+" — "+l.title;
+  document.getElementById("playerMeta").textContent="Batch 0"+l.batch+" · "+l.lang+" · "+l.topic+" · "+fmt(l.dur)+" · "+l.status;
+  document.getElementById("playerDesc").textContent=l.desc;
+  const v=document.getElementById("videoEl"); v.src=l.url; v.play().catch(()=>{});
+  document.getElementById("playlist").innerHTML=LESSONS.filter(x=>x.batch===l.batch).map(x=>`<li><button data-play="${x.id}">${x.n}. ${x.title}</button><span class="muted">${fmt(x.dur)}</span></li>`).join("");
+  document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
+  render();
+}
+document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("[data-play]"); if(b) play(+b.dataset.play)});
+document.getElementById("playlist").addEventListener("click",e=>{const b=e.target.closest("[data-play]"); if(b) play(+b.dataset.play)});
+document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active")); t.classList.add("active"); batch=+t.dataset.batch; render()}));
+document.getElementById("search").addEventListener("input",render);
+document.getElementById("lang").addEventListener("change",render);
+document.getElementById("completeBtn").addEventListener("click",()=>{if(!current) return; done.add(current.id); localStorage.setItem("lms-demo-done",JSON.stringify([...done])); render(); alert("Marked complete in this browser (demo only).")});
+document.getElementById("closePlayer").addEventListener("click",()=>{document.getElementById("videoEl").pause(); document.getElementById("playerBox").classList.add("hidden")});
+render();
+</script>
+</body>
+</html>
