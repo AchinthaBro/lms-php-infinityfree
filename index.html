@@ -3,134 +3,712 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LMS — Python &amp; Java | Static Demo</title>
-<meta name="description" content="Static demo of the LMS for a beginner Python & Java course. Batch 01, 02 and 03 lessons, sample videos only — no login or database.">
+<title>LMS — Python &amp; Java</title>
+<meta name="description" content="LMS for a beginner Python & Java course. Batch 01, 02 and 03. React-style single file, data saved only in this browser.">
 <style>
-:root{--bg:#eef2f7;--surface:#fff;--ink:#0f2040;--muted:#5b6b82;--border:#dbe3ee;--accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#dbeafe;--success:#15803d;--success-bg:#dcfce7;--warn:#92400e;--warn-bg:#fef3c7;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
-a{color:var(--accent)}header{background:linear-gradient(135deg,#0f2040,#16305e 70%,#1e3a6e);color:#f1f5f9;padding:.7rem 0;position:sticky;top:0;z-index:30}
-.wrap{max-width:1120px;margin:0 auto;padding:1rem}.headwrap{max-width:1120px;margin:0 auto;padding:.25rem 1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}.brand span{color:#93c5fd}
-.badge{display:inline-block;background:#f59e0b;color:#0f2040;font-weight:800;font-size:.75rem;border-radius:999px;padding:.2rem .6rem;text-transform:uppercase;letter-spacing:.04em}
-.notice{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0}
-.notice strong{color:#78350f}
-h1{font-size:1.6rem;margin:.5rem 0 .2rem}h2{font-size:1.25rem;margin:0}.muted{color:var(--muted)}
+:root{--bg:#eef2f7;--surface:#fff;--surface2:#f8fafc;--ink:#0f2040;--ink2:#1c2b45;--muted:#5b6b82;--border:#dbe3ee;--accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#dbeafe;--navy:#0f2040;--success:#15803d;--success-bg:#dcfce7;--danger:#b91c1c;--danger-bg:#fee2e2;--warn:#92400e;--warn-bg:#fef3c7;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+a{color:var(--accent)}img,video{max-width:100%}
+h1,h2,h3{line-height:1.25;margin:0 0 .5rem}h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
+p{margin:.25rem 0 .75rem}button{font-family:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+.site-header{background:linear-gradient(135deg,#0f2040,#16305e 70%,#1e3a6e);color:#f1f5f9;padding:.7rem 0;position:sticky;top:0;z-index:30}
+.headwrap{max-width:1120px;margin:0 auto;padding:.25rem 1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}
+.brand span{color:#93c5fd}
+.who{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;color:#cbd5e1;font-size:.92rem}
+.who b{color:#fff}
+.wrap{max-width:1120px;margin:0 auto;padding:1rem}
+.banner{background:var(--warn-bg);border:1px solid #fde68a;color:var(--warn);border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0}
+.banner strong{color:#78350f}
+.notice{background:var(--accent-soft);border:1px solid #bfdbfe;color:var(--ink2);border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 3px rgba(15,32,64,.1),0 4px 14px rgba(15,32,64,.06);padding:1rem 1.1rem;margin-bottom:1rem}
+.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.65rem 1rem;font-size:1rem;cursor:pointer;min-height:44px;font-weight:700}
+.btn:hover{background:var(--accent-dark)}
+.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--border)}
+.btn.danger{background:var(--danger)}
+.btn.small{padding:.4rem .7rem;min-height:36px;font-size:.9rem}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+input,select,textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);margin:.25rem 0 .75rem}
+label{font-weight:700;font-size:.92rem;display:block}
+.form-row{display:grid;grid-template-columns:1fr;gap:0 .75rem}
+@media(min-width:640px){.form-row{grid-template-columns:1fr 1fr}}
 .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:1rem 0}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem;box-shadow:0 1px 3px rgba(15,32,64,.1)}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem}
 .stat b{font-size:1.5rem;display:block}.stat span{color:var(--muted);font-size:.9rem}
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
 .tab{border:1px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:.6rem 1rem;font-size:1rem;cursor:pointer;min-height:44px}
 .tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}
-.controls input,.controls select{flex:1;min-width:160px;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink)}
+.controls input,.controls select{flex:1;min-width:160px;margin:0}
 .grid{display:grid;grid-template-columns:1fr;gap:.9rem}
 @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:0 1px 3px rgba(15,32,64,.1);display:flex;flex-direction:column;gap:.5rem}
-.card h3{margin:0;font-size:1.05rem}.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:.15rem .6rem;font-size:.8rem;font-weight:700}
-.chip.draft{background:var(--warn-bg);color:var(--warn)}.chip.done{background:var(--success-bg);color:var(--success)}
-.card p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.lesson{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:0 1px 3px rgba(15,32,64,.1);display:flex;flex-direction:column;gap:.5rem}
+.lesson p{color:var(--muted);font-size:.95rem;flex:1}
+.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:.15rem .6rem;font-size:.8rem;font-weight:700;margin-right:.3rem}
+.chip.draft{background:var(--warn-bg);color:var(--warn)}
+.chip.done{background:var(--success-bg);color:var(--success)}
+.chip.pub{background:var(--success-bg);color:var(--success)}
 .meta{font-size:.88rem;color:var(--muted)}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.65rem 1rem;font-size:1rem;cursor:pointer;min-height:44px;font-weight:700}
-.btn:hover{background:var(--accent-dark)}.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--border)}
-.player{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;margin:1rem 0;box-shadow:0 1px 3px rgba(15,32,64,.1)}
 .player video{width:100%;border-radius:10px;background:#000;display:block}
-.playlist{list-style:none;margin:.75rem 0 0;padding:0}.playlist li{padding:.55rem .2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
+.playlist{list-style:none;margin:.75rem 0 0;padding:0}
+.playlist li{padding:.55rem .2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
 .playlist button{background:none;border:0;color:var(--accent);font-size:1rem;cursor:pointer;text-align:left;padding:0}
+.playlist li.current button{font-weight:800;color:var(--ink)}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{color:var(--muted)}
+.error{background:var(--danger-bg);color:var(--danger);border-radius:10px;padding:.7rem .9rem;margin:.5rem 0;font-weight:600}
+.okmsg{background:var(--success-bg);color:var(--success);border-radius:10px;padding:.7rem .9rem;margin:.5rem 0;font-weight:600}
+.ring{display:flex;align-items:center;gap:.75rem}
+.ring svg{flex:0 0 auto}
 footer{color:var(--muted);font-size:.9rem;padding:1rem 0 2rem}
-.hidden{display:none}
+.demo-box{background:var(--surface2);border:1px dashed var(--border);border-radius:var(--radius);padding:.8rem 1rem;margin:.75rem 0;font-size:.92rem}
+.demo-box code{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.05rem .35rem}
 </style>
 </head>
 <body>
-<header><div class="headwrap"><a class="brand" href="#">LMS <span>Python &amp; Java</span></a><span class="badge">Static demo</span></div></header>
-<main class="wrap">
-<div class="notice"><strong>Demo only — no login, no database.</strong> This is a static preview on GitHub Pages. Click a lesson to play its sample video. Progress is saved only in this browser. The real LMS (login, enrolment, batch isolation) needs PHP + MySQL.</div>
-<h1>My Course — demo</h1>
-<p class="muted">Beginner Python &amp; Java. Batch 01, Batch 02 and Batch 03. Students in the real LMS only see lessons from batches they are enrolled in.</p>
-<div class="stats">
-<div class="stat"><b>13</b><span>Published lessons</span></div>
-<div class="stat"><b>4</b><span>Draft lessons</span></div>
-<div class="stat"><b>3</b><span>Batches</span></div>
-<div class="stat"><b id="doneCount">0 / 12</b><span>Completed (this browser)</span></div>
-</div>
+<div id="root"></div>
+<noscript><p style="padding:1rem">This LMS needs JavaScript enabled.</p></noscript>
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://unpkg.com/@babel/standalone@7.24.7/babel.min.js"></script>
+<script type="text/babel" data-presets="react">
+const { useState, useEffect, useMemo } = React;
+const STORE_KEY = "lms-react-v1";
+const SAMPLE = "https://storage.googleapis.com/gtv-videos-bucket/sample/";
 
-<section class="player hidden" id="playerBox" aria-live="polite">
-<h2 id="playerTitle"></h2>
-<p class="muted" id="playerMeta"></p>
-<video id="videoEl" controls playsinline preload="metadata"></video>
-<p id="playerDesc"></p>
-<div style="display:flex;gap:.5rem;flex-wrap:wrap"><button class="btn" id="completeBtn">Mark complete</button><button class="btn ghost" id="closePlayer">Close player</button></div>
-<h3 style="margin-top:1rem">Playlist — this batch</h3>
-<ul class="playlist" id="playlist"></ul>
-</section>
-
-<div class="tabs" role="tablist" aria-label="Batches">
-<button class="tab active" data-batch="1">Batch 01 · Python</button>
-<button class="tab" data-batch="2">Batch 02 · Java + Python</button>
-<button class="tab" data-batch="3">Batch 03 · OOP &amp; Files</button>
-</div>
-<div class="controls">
-<input id="search" type="search" placeholder="Search lessons…" aria-label="Search lessons">
-<select id="lang" aria-label="Language"><option value="">All languages</option><option>Python</option><option>Java</option><option>General</option></select>
-</div>
-<p class="muted" id="countLine"></p>
-<div class="grid" id="grid"></div>
-
-<h2 style="margin-top:2rem">What the real LMS adds</h2>
-<div class="card"><p>Admin dashboard to add / edit / publish videos, create students and grant batch access · Student login and enrolment · Strict batch isolation (a Batch 01 student cannot open a Batch 02 lesson) · Safe player that hides the real video URL · Watch progress saved per student.</p></div>
-</main>
-<footer class="wrap">Static demo · Code: <a href="https://github.com/AchinthaBro/lms-php-infinityfree">github.com/AchinthaBro/lms-php-infinityfree</a> · Sample videos are public Google sample clips, to be replaced with real lesson recordings.</footer>
-<script>
-const LESSONS=[
-{id:1,batch:1,n:1,title:"Welcome & How to Learn Programming",desc:"Course overview, how the batches work, and how to get the most out of each lesson as a complete beginner.",lang:"General",topic:"Introduction",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
-{id:2,batch:1,n:2,title:"Python Setup & Your First Program",desc:"Install Python, open your editor, and run your first print(\"Hello, World!\") program.",lang:"Python",topic:"Setup",dur:653,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
-{id:3,batch:1,n:3,title:"Variables, Data Types & Input",desc:"Store values in variables, use strings, integers and floats, and read input from the user.",lang:"Python",topic:"Variables",dur:888,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
-{id:4,batch:1,n:4,title:"Conditionals: if / elif / else",desc:"Make decisions in code with if, elif and else, comparison operators and boolean logic.",lang:"Python",topic:"Conditionals",dur:734,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"},
-{id:5,batch:1,n:5,title:"Loops: for & while",desc:"Repeat work with for loops over ranges and lists, and while loops with a stopping condition.",lang:"Python",topic:"Loops",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"},
-{id:6,batch:1,n:6,title:"Functions & Reusable Code",desc:"Define functions with parameters and return values so you can reuse code instead of repeating it.",lang:"Python",topic:"Functions",dur:15,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4"},
-{id:7,batch:2,n:1,title:"Java Setup & Your First Java Program",desc:"Install the JDK, set up your editor, and write, compile and run your first Hello World program in Java.",lang:"Java",topic:"Setup",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
-{id:8,batch:2,n:2,title:"Java Variables, Types & Operators",desc:"Declare variables in Java, use int, double, boolean and String, and work with arithmetic operators.",lang:"Java",topic:"Variables",dur:653,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
-{id:9,batch:2,n:3,title:"Java Conditionals & Loops",desc:"Control flow in Java: if / else if / else, switch, for loops and while loops.",lang:"Java",topic:"Control Flow",dur:888,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
-{id:10,batch:2,n:4,title:"Java Arrays & Strings",desc:"Store many values in arrays, loop over them, and manipulate text with String methods.",lang:"Java",topic:"Arrays",dur:734,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"},
-{id:11,batch:2,n:5,title:"Python vs Java: Same Logic, Different Syntax",desc:"Take the same small programs and write them in both Python and Java, side by side, to see what changes and what stays the same.",lang:"General",topic:"Comparison",dur:596,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/SubaruOutbackOnStreetAndDirt.mp4"},
-{id:12,batch:2,n:6,title:"Mini Project: Number Guessing Game in Python & Java",desc:"Build a complete number guessing game in Python, then rebuild it in Java: input, loops, conditionals and random numbers.",lang:"General",topic:"Mini Project",dur:15,status:"published",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4"},
-{id:13,batch:3,n:1,title:"OOP in Python: Classes & Objects",desc:"Model real things with classes and objects: attributes, methods and __init__ in Python.",lang:"Python",topic:"OOP",dur:596,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"},
-{id:14,batch:3,n:2,title:"OOP in Java: Classes, Constructors & Methods",desc:"Build classes in Java: fields, constructors, getters/setters and methods, and create objects with new.",lang:"Java",topic:"OOP",dur:653,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4"},
-{id:15,batch:3,n:3,title:"Inheritance & Polymorphism",desc:"Reuse code with inheritance in Python and Java, override methods, and use polymorphism to treat objects generically.",lang:"General",topic:"OOP",dur:888,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4"},
-{id:16,batch:3,n:4,title:"Files: Reading & Writing Text Files",desc:"Open, read and write text files in Python and Java, handle paths safely, and close files properly.",lang:"General",topic:"Files",dur:734,status:"draft",url:"https://storage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4"}
+const SEED_BATCHES = [
+  { id: 1, name: "Batch 01", slug: "batch-01", status: "active", description: "Python foundations for complete beginners: setup, variables, conditionals, loops and functions." },
+  { id: 2, name: "Batch 02", slug: "batch-02", status: "active", description: "Java foundations plus Python comparison: Java setup, types, control flow, arrays, and a mini project in both languages." },
+  { id: 3, name: "Batch 03", slug: "batch-03", status: "upcoming", description: "Object-oriented programming and files in Python and Java." }
 ];
-let batch=1, current=null;
-const done=new Set(JSON.parse(localStorage.getItem("lms-demo-done")||"[]"));
-function fmt(s){return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
-function render(){
-  const q=document.getElementById("search").value.toLowerCase();
-  const lang=document.getElementById("lang").value;
-  const list=LESSONS.filter(l=>l.batch===batch && (!lang||l.lang===lang) && (!q||(l.title+" "+l.desc+" "+l.topic).toLowerCase().includes(q)));
-  document.getElementById("countLine").textContent=list.length+" lesson"+(list.length===1?"":"s")+" in Batch 0"+batch+(batch===3?" — drafts, not yet published":"");
-  document.getElementById("grid").innerHTML=list.map(l=>`<article class="card"><div><span class="chip">${l.lang}</span> <span class="chip ${l.status==="draft"?"draft":""}">${l.status}</span> ${done.has(l.id)?'<span class="chip done">Completed</span>':""}</div><h3>Lesson ${l.n} — ${l.title}</h3><p>${l.desc}</p><div class="meta">${l.topic} · ${fmt(l.dur)} · Sample video</div><button class="btn" data-play="${l.id}">Play lesson</button></article>`).join("")||"<p>No lessons match.</p>";
-  const pub=LESSONS.filter(l=>l.status==="published"&&done.has(l.id)).length;
-  document.getElementById("doneCount").textContent=pub+" / 12";
+
+const SEED_VIDEOS = [
+  { id: 1, batchId: 1, session: 1, title: "Welcome & How to Learn Programming", description: "Course overview, how the batches work, and how to get the most out of each lesson as a complete beginner.", language: "General", topic: "Introduction", duration: 596, status: "published", playbackUrl: SAMPLE + "BigBuckBunny.mp4" },
+  { id: 2, batchId: 1, session: 2, title: "Python Setup & Your First Program", description: "Install Python, open your editor, and run your first print(\"Hello, World!\") program.", language: "Python", topic: "Setup", duration: 653, status: "published", playbackUrl: SAMPLE + "ElephantsDream.mp4" },
+  { id: 3, batchId: 1, session: 3, title: "Variables, Data Types & Input", description: "Store values in variables, use strings, integers and floats, and read input from the user.", language: "Python", topic: "Variables", duration: 888, status: "published", playbackUrl: SAMPLE + "Sintel.mp4" },
+  { id: 4, batchId: 1, session: 4, title: "Conditionals: if / elif / else", description: "Make decisions in code with if, elif and else, comparison operators and boolean logic.", language: "Python", topic: "Conditionals", duration: 734, status: "published", playbackUrl: SAMPLE + "TearsOfSteel.mp4" },
+  { id: 5, batchId: 1, session: 5, title: "Loops: for & while", description: "Repeat work with for loops over ranges and lists, and while loops with a stopping condition.", language: "Python", topic: "Loops", duration: 596, status: "published", playbackUrl: SAMPLE + "SubaruOutbackOnStreetAndDirt.mp4" },
+  { id: 6, batchId: 1, session: 6, title: "Functions & Reusable Code", description: "Define functions with parameters and return values so you can reuse code instead of repeating it.", language: "Python", topic: "Functions", duration: 15, status: "published", playbackUrl: SAMPLE + "ForBiggerBlazes.mp4" },
+  { id: 7, batchId: 2, session: 1, title: "Java Setup & Your First Java Program", description: "Install the JDK, set up your editor, and write, compile and run your first Hello World program in Java.", language: "Java", topic: "Setup", duration: 596, status: "published", playbackUrl: SAMPLE + "BigBuckBunny.mp4" },
+  { id: 8, batchId: 2, session: 2, title: "Java Variables, Types & Operators", description: "Declare variables in Java, use int, double, boolean and String, and work with arithmetic operators.", language: "Java", topic: "Variables", duration: 653, status: "published", playbackUrl: SAMPLE + "ElephantsDream.mp4" },
+  { id: 9, batchId: 2, session: 3, title: "Java Conditionals & Loops", description: "Control flow in Java: if / else if / else, switch, for loops and while loops.", language: "Java", topic: "Control Flow", duration: 888, status: "published", playbackUrl: SAMPLE + "Sintel.mp4" },
+  { id: 10, batchId: 2, session: 4, title: "Java Arrays & Strings", description: "Store many values in arrays, loop over them, and manipulate text with String methods.", language: "Java", topic: "Arrays", duration: 734, status: "published", playbackUrl: SAMPLE + "TearsOfSteel.mp4" },
+  { id: 11, batchId: 2, session: 5, title: "Python vs Java: Same Logic, Different Syntax", description: "Take the same small programs and write them in both Python and Java, side by side, to see what changes and what stays the same.", language: "General", topic: "Comparison", duration: 596, status: "published", playbackUrl: SAMPLE + "SubaruOutbackOnStreetAndDirt.mp4" },
+  { id: 12, batchId: 2, session: 6, title: "Mini Project: Number Guessing Game in Python & Java", description: "Build a complete number guessing game in Python, then rebuild it in Java: input, loops, conditionals and random numbers.", language: "General", topic: "Mini Project", duration: 15, status: "published", playbackUrl: SAMPLE + "ForBiggerFun.mp4" },
+  { id: 13, batchId: 3, session: 1, title: "OOP in Python: Classes & Objects", description: "Model real things with classes and objects: attributes, methods and __init__ in Python.", language: "Python", topic: "OOP", duration: 596, status: "draft", playbackUrl: SAMPLE + "BigBuckBunny.mp4" },
+  { id: 14, batchId: 3, session: 2, title: "OOP in Java: Classes, Constructors & Methods", description: "Build classes in Java: fields, constructors, getters/setters and methods, and create objects with new.", language: "Java", topic: "OOP", duration: 653, status: "draft", playbackUrl: SAMPLE + "ElephantsDream.mp4" },
+  { id: 15, batchId: 3, session: 3, title: "Inheritance & Polymorphism", description: "Reuse code with inheritance in Python and Java, override methods, and use polymorphism to treat objects generically.", language: "General", topic: "OOP", duration: 888, status: "draft", playbackUrl: SAMPLE + "Sintel.mp4" },
+  { id: 16, batchId: 3, session: 4, title: "Files: Reading & Writing Text Files", description: "Open, read and write text files in Python and Java, handle paths safely, and close files properly.", language: "General", topic: "Files", duration: 734, status: "draft", playbackUrl: SAMPLE + "TearsOfSteel.mp4" }
+];
+
+const SEED_USERS = [
+  { id: 1, name: "Achintha Udan", email: "admin@lms.local", password: "admin123", role: "admin", batches: [1, 2, 3], granted: [] },
+  { id: 2, name: "Demo Student", email: "student@lms.local", password: "student123", role: "student", batches: [1], granted: [] }
+];
+
+function seedState() {
+  return { users: SEED_USERS, batches: SEED_BATCHES, videos: SEED_VIDEOS, progress: {}, currentUserId: null };
 }
-function play(id){
-  const l=LESSONS.find(x=>x.id===id); if(!l) return; current=l;
-  document.getElementById("playerBox").classList.remove("hidden");
-  document.getElementById("playerTitle").textContent="Lesson "+l.n+" — "+l.title;
-  document.getElementById("playerMeta").textContent="Batch 0"+l.batch+" · "+l.lang+" · "+l.topic+" · "+fmt(l.dur)+" · "+l.status;
-  document.getElementById("playerDesc").textContent=l.desc;
-  const v=document.getElementById("videoEl"); v.src=l.url; v.play().catch(()=>{});
-  document.getElementById("playlist").innerHTML=LESSONS.filter(x=>x.batch===l.batch).map(x=>`<li><button data-play="${x.id}">${x.n}. ${x.title}</button><span class="muted">${fmt(x.dur)}</span></li>`).join("");
-  document.getElementById("playerBox").scrollIntoView({behavior:"smooth"});
-  render();
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return seedState();
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.users) || !Array.isArray(parsed.videos) || !Array.isArray(parsed.batches)) return seedState();
+    return { users: parsed.users, batches: parsed.batches, videos: parsed.videos, progress: parsed.progress || {}, currentUserId: parsed.currentUserId || null };
+  } catch (e) { return seedState(); }
 }
-document.getElementById("grid").addEventListener("click",e=>{const b=e.target.closest("[data-play]"); if(b) play(+b.dataset.play)});
-document.getElementById("playlist").addEventListener("click",e=>{const b=e.target.closest("[data-play]"); if(b) play(+b.dataset.play)});
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active")); t.classList.add("active"); batch=+t.dataset.batch; render()}));
-document.getElementById("search").addEventListener("input",render);
-document.getElementById("lang").addEventListener("change",render);
-document.getElementById("completeBtn").addEventListener("click",()=>{if(!current) return; done.add(current.id); localStorage.setItem("lms-demo-done",JSON.stringify([...done])); render(); alert("Marked complete in this browser (demo only).")});
-document.getElementById("closePlayer").addEventListener("click",()=>{document.getElementById("videoEl").pause(); document.getElementById("playerBox").classList.add("hidden")});
-render();
+function fmt(s) { const n = Number(s) || 0; return Math.floor(n / 60) + ":" + String(n % 60).padStart(2, "0"); }
+function nextId(list) { return list.reduce(function (m, x) { return Math.max(m, x.id || 0); }, 0) + 1; }
+function accessibleBatchIds(user) {
+  if (!user) return [];
+  return Array.from(new Set([].concat(user.batches || [], user.granted || [])));
+}
+function canWatch(user, lesson) {
+  if (!user || !lesson) return false;
+  if (user.role === "admin") return true;
+  if (lesson.status !== "published") return false;
+  return accessibleBatchIds(user).indexOf(lesson.batchId) !== -1;
+}
+
+function ProgressRing(props) {
+  const pct = props.total ? Math.round((props.done / props.total) * 100) : 0;
+  const r = 26, c = 2 * Math.PI * r, off = c - (pct / 100) * c;
+  return (
+    <div className="ring">
+      <svg width="64" height="64" viewBox="0 0 64 64" aria-label={pct + "% complete"}>
+        <circle cx="32" cy="32" r={r} fill="none" stroke="#dbe3ee" strokeWidth="7" />
+        <circle cx="32" cy="32" r={r} fill="none" stroke="#2563eb" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 32 32)" />
+        <text x="32" y="36" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f2040">{pct}%</text>
+      </svg>
+      <div><b>{props.done} / {props.total} completed</b><div className="meta">{props.label || ""}</div></div>
+    </div>
+  );
+}
+
+function LessonCard(props) {
+  const lesson = props.lesson, batchName = props.batchName, done = props.done;
+  return (
+    <article className="lesson">
+      <div>
+        <span className="chip">{lesson.language}</span>
+        <span className="chip">{lesson.topic}</span>
+        {done ? <span className="chip done">Completed</span> : null}
+      </div>
+      <h3>Lesson {lesson.session} — {lesson.title}</h3>
+      <p>{lesson.description}</p>
+      <div className="meta">{batchName} · {fmt(lesson.duration)} · Sample video</div>
+      <button className="btn" type="button" onClick={function () { props.onPlay(lesson); }}>Play lesson</button>
+    </article>
+  );
+}
+
+function Login(props) {
+  const [mode, setMode] = useState("login");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [batchId, setBatchId] = useState(1);
+  const [error, setError] = useState("");
+  const [info, setInfo] = useState("");
+
+  function submitLogin(e) {
+    e.preventDefault(); setError(""); setInfo("");
+    const found = props.users.find(function (u) { return u.email.toLowerCase() === email.trim().toLowerCase(); });
+    if (!found || found.password !== password) { setError("Wrong email or password. Use a demo account below, or register as a student."); return; }
+    props.onLogin(found.id);
+  }
+  function submitRegister(e) {
+    e.preventDefault(); setError(""); setInfo("");
+    if (!name.trim() || !email.trim() || password.length < 6) { setError("Enter your name, a valid email and a password of at least 6 characters."); return; }
+    if (props.users.some(function (u) { return u.email.toLowerCase() === email.trim().toLowerCase(); })) { setError("That email is already registered. Log in instead."); return; }
+    const id = props.onRegister({ name: name.trim(), email: email.trim(), password: password, batchId: Number(batchId) });
+    if (id) setInfo("Account created. You are now logged in.");
+  }
+  function fillDemo(which) {
+    if (which === "admin") { setEmail("admin@lms.local"); setPassword("admin123"); }
+    else { setEmail("student@lms.local"); setPassword("student123"); }
+    setMode("login"); setError(""); setInfo("");
+  }
+  return (
+    <div className="wrap">
+      <div className="banner"><strong>React demo on GitHub Pages</strong> — data is saved only in this browser (localStorage). No server, no shared database. A student on another phone will not see your progress or your new videos.</div>
+      <h1>LMS — Python &amp; Java</h1>
+      <p className="muted">Beginner programming course. Batch 01, Batch 02 and Batch 03. Students only see lessons from batches they are enrolled in.</p>
+      <div className="card" style={{ maxWidth: 560 }}>
+        <div className="tabs">
+          <button className={"tab" + (mode === "login" ? " active" : "")} type="button" onClick={function () { setMode("login"); setError(""); }}>Log in</button>
+          <button className={"tab" + (mode === "register" ? " active" : "")} type="button" onClick={function () { setMode("register"); setError(""); }}>Register as student</button>
+        </div>
+        {error ? <div className="error">{error}</div> : null}
+        {info ? <div className="okmsg">{info}</div> : null}
+        {mode === "login" ? (
+          <form onSubmit={submitLogin}>
+            <label htmlFor="login-email">Email</label>
+            <input id="login-email" type="email" value={email} onChange={function (e) { setEmail(e.target.value); }} required autoComplete="email" />
+            <label htmlFor="login-password">Password</label>
+            <input id="login-password" type="password" value={password} onChange={function (e) { setPassword(e.target.value); }} required autoComplete="current-password" />
+            <button className="btn" type="submit">Log in</button>
+          </form>
+        ) : (
+          <form onSubmit={submitRegister}>
+            <label htmlFor="reg-name">Full name</label>
+            <input id="reg-name" type="text" value={name} onChange={function (e) { setName(e.target.value); }} required />
+            <label htmlFor="reg-email">Email</label>
+            <input id="reg-email" type="email" value={email} onChange={function (e) { setEmail(e.target.value); }} required autoComplete="email" />
+            <label htmlFor="reg-password">Password (at least 6 characters)</label>
+            <input id="reg-password" type="password" value={password} onChange={function (e) { setPassword(e.target.value); }} required autoComplete="new-password" />
+            <label htmlFor="reg-batch">Enrol in batch</label>
+            <select id="reg-batch" value={batchId} onChange={function (e) { setBatchId(e.target.value); }}>
+              {props.batches.map(function (b) { return <option key={b.id} value={b.id}>{b.name} — {b.status}</option>; })}
+            </select>
+            <button className="btn" type="submit">Create account and log in</button>
+          </form>
+        )}
+        <div className="demo-box">
+          <b>Demo accounts</b><br />
+          Admin — <code>admin@lms.local</code> / <code>admin123</code> (Achintha Udan)<br />
+          Student — <code>student@lms.local</code> / <code>student123</code> (Demo Student, Batch 01)<br />
+          <div style={{ display: "flex", gap: ".5rem", marginTop: ".5rem", flexWrap: "wrap" }}>
+            <button className="btn ghost small" type="button" onClick={function () { fillDemo("admin"); }}>Fill admin login</button>
+            <button className="btn ghost small" type="button" onClick={function () { fillDemo("student"); }}>Fill student login</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function StudentCourse(props) {
+  const user = props.user;
+  const allowed = accessibleBatchIds(user);
+  const myBatches = props.batches.filter(function (b) { return allowed.indexOf(b.id) !== -1; });
+  const [activeBatch, setActiveBatch] = useState(myBatches.length ? myBatches[0].id : null);
+  const [search, setSearch] = useState("");
+  const [lang, setLang] = useState("");
+  useEffect(function () {
+    if (myBatches.length && allowed.indexOf(activeBatch) === -1) setActiveBatch(myBatches[0].id);
+  }, [allowed.join(",")]);
+  const visible = useMemo(function () {
+    return props.videos.filter(function (v) {
+      if (v.status !== "published") return false;
+      if (allowed.indexOf(v.batchId) === -1) return false;
+      if (activeBatch && v.batchId !== activeBatch) return false;
+      if (lang && v.language !== lang) return false;
+      if (search) {
+        const q = search.toLowerCase();
+        if ((v.title + " " + v.description + " " + v.topic).toLowerCase().indexOf(q) === -1) return false;
+      }
+      return true;
+    }).sort(function (a, b) { return a.session - b.session; });
+  }, [props.videos, activeBatch, lang, search, allowed.join(",")]);
+  const batchVideos = props.videos.filter(function (v) { return v.status === "published" && v.batchId === activeBatch; });
+  const doneCount = batchVideos.filter(function (v) { return props.progress[user.id + ":" + v.id]; }).length;
+  const totalDone = props.videos.filter(function (v) { return v.status === "published" && allowed.indexOf(v.batchId) !== -1 && props.progress[user.id + ":" + v.id]; }).length;
+  const totalVisible = props.videos.filter(function (v) { return v.status === "published" && allowed.indexOf(v.batchId) !== -1; }).length;
+  if (!myBatches.length) {
+    return (<div className="wrap"><div className="card"><h2>No batch yet</h2><p>You are not enrolled in any batch. Ask the admin to enrol you, or log out and register again with a batch.</p></div></div>);
+  }
+  const activeName = (myBatches.find(function (b) { return b.id === activeBatch; }) || {}).name || "";
+  return (
+    <div className="wrap">
+      <h1>My Course</h1>
+      <p className="muted">Hello, {user.name}. You only see published lessons from your enrolled batches.</p>
+      <div className="stats">
+        <div className="stat"><b>{totalVisible}</b><span>Lessons available to you</span></div>
+        <div className="stat"><b>{totalDone}</b><span>Completed</span></div>
+        <div className="stat"><b>{myBatches.length}</b><span>Your batches</span></div>
+        <div className="stat"><ProgressRing done={doneCount} total={batchVideos.length} label={activeName} /></div>
+      </div>
+      <div className="tabs" role="tablist" aria-label="Your batches">
+        {myBatches.map(function (b) {
+          return <button key={b.id} className={"tab" + (b.id === activeBatch ? " active" : "")} type="button" onClick={function () { setActiveBatch(b.id); }}>{b.name} · {b.status}</button>;
+        })}
+      </div>
+      <div className="controls">
+        <input type="search" placeholder="Search lessons…" aria-label="Search lessons" value={search} onChange={function (e) { setSearch(e.target.value); }} />
+        <select aria-label="Language" value={lang} onChange={function (e) { setLang(e.target.value); }}>
+          <option value="">All languages</option><option>Python</option><option>Java</option><option>General</option>
+        </select>
+      </div>
+      <p className="meta">{visible.length} lesson{visible.length === 1 ? "" : "s"} in {activeName}</p>
+      {visible.length ? (
+        <div className="grid">
+          {visible.map(function (v) {
+            const batch = props.batches.find(function (b) { return b.id === v.batchId; }) || {};
+            return <LessonCard key={v.id} lesson={v} batchName={batch.name || ""} done={!!props.progress[user.id + ":" + v.id]} onPlay={props.onPlay} />;
+          })}
+        </div>
+      ) : (
+        <div className="card"><h2>No lessons found</h2><p>Try a different search or language filter, or pick another batch tab.</p><button className="btn ghost" type="button" onClick={function () { setSearch(""); setLang(""); }}>Clear search and filters</button></div>
+      )}
+    </div>
+  );
+}
+
+function Player(props) {
+  const user = props.user, lesson = props.lesson;
+  const allowed = canWatch(user, lesson);
+  const playlist = useMemo(function () {
+    if (!lesson) return [];
+    return props.videos.filter(function (v) { return v.batchId === lesson.batchId && (user.role === "admin" || v.status === "published"); }).sort(function (a, b) { return a.session - b.session; });
+  }, [lesson && lesson.id, props.videos]);
+  if (!lesson) {
+    return (<div className="wrap"><div className="card"><h2>No lesson selected</h2><p>Pick a lesson from My Course first.</p><button className="btn" type="button" onClick={props.onBack}>Back to course</button></div></div>);
+  }
+  if (!allowed) {
+    return (
+      <div className="wrap">
+        <div className="card">
+          <h2>Lesson not available</h2>
+          <p>This lesson is not in one of your enrolled batches, or it is not published yet. Students only see published lessons from batches they are enrolled in.</p>
+          <button className="btn" type="button" onClick={props.onBack}>Back to course</button>
+        </div>
+      </div>
+    );
+  }
+  const idx = playlist.findIndex(function (v) { return v.id === lesson.id; });
+  const prev = idx > 0 ? playlist[idx - 1] : null;
+  const next = idx >= 0 && idx < playlist.length - 1 ? playlist[idx + 1] : null;
+  const done = !!props.progress[user.id + ":" + lesson.id];
+  const batch = props.batches.find(function (b) { return b.id === lesson.batchId; }) || {};
+  return (
+    <div className="wrap">
+      <button className="btn ghost" type="button" onClick={props.onBack}>Back to course</button>
+      <div className="card player" style={{ marginTop: "1rem" }}>
+        <h1>Lesson {lesson.session} — {lesson.title}</h1>
+        <p className="meta">{batch.name || ""} · {lesson.language} · {lesson.topic} · {fmt(lesson.duration)} · {lesson.status}</p>
+        <video key={lesson.id} controls playsInline preload="metadata" src={lesson.playbackUrl} onEnded={function () { props.onComplete(lesson.id); }}></video>
+        <p>{lesson.description}</p>
+        <p className="meta">Sample video — replace the playback URL with the real lesson recording in Admin &gt; Videos.</p>
+        <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
+          <button className="btn" type="button" disabled={!prev} onClick={function () { if (prev) props.onPlay(prev); }}>Previous lesson</button>
+          <button className="btn" type="button" disabled={!next} onClick={function () { if (next) props.onPlay(next); }}>Next lesson</button>
+          <button className="btn ghost" type="button" onClick={function () { props.onToggleComplete(lesson.id); }}>{done ? "Mark as not completed" : "Mark complete"}</button>
+        </div>
+        {done ? <div className="okmsg">Completed — saved in this browser.</div> : null}
+        <h2 style={{ marginTop: "1rem" }}>Playlist — {batch.name || ""}</h2>
+        {playlist.length ? (
+          <ul className="playlist">
+            {playlist.map(function (v) {
+              return (
+                <li key={v.id} className={v.id === lesson.id ? "current" : ""}>
+                  <button type="button" onClick={function () { props.onPlay(v); }}>{v.session}. {v.title}{v.status === "draft" ? " (draft)" : ""}</button>
+                  <span className="meta">{fmt(v.duration)}{props.progress[user.id + ":" + v.id] ? " · Done" : ""}</span>
+                </li>
+              );
+            })}
+          </ul>
+        ) : <p className="muted">No other lessons in this batch.</p>}
+      </div>
+    </div>
+  );
+}
+
+function Admin(props) {
+  const [tab, setTab] = useState("batches");
+  const [msg, setMsg] = useState("");
+  const [batchName, setBatchName] = useState("");
+  const [batchStatus, setBatchStatus] = useState("active");
+  const [batchDesc, setBatchDesc] = useState("");
+  const [videoForm, setVideoForm] = useState({ title: "", batchId: 1, language: "Python", topic: "", duration: 600, playbackUrl: "", status: "draft" });
+  const [editingId, setEditingId] = useState(null);
+  const [editForm, setEditForm] = useState(null);
+  const [stuName, setStuName] = useState("");
+  const [stuEmail, setStuEmail] = useState("");
+  const [stuPass, setStuPass] = useState("");
+  const [stuBatch, setStuBatch] = useState(1);
+  const [grantBatch, setGrantBatch] = useState({});
+
+  const published = props.videos.filter(function (v) { return v.status === "published"; }).length;
+  const drafts = props.videos.filter(function (v) { return v.status === "draft"; }).length;
+  const students = props.users.filter(function (u) { return u.role === "student"; });
+  const completions = Object.keys(props.progress).length;
+  const batchNameOf = function (id) { const b = props.batches.find(function (x) { return x.id === id; }); return b ? b.name : "Unknown batch"; };
+
+  function createBatch(e) {
+    e.preventDefault(); setMsg("");
+    if (!batchName.trim()) { setMsg("Enter a batch name."); return; }
+    props.onCreateBatch({ name: batchName.trim(), status: batchStatus, description: batchDesc.trim() });
+    setBatchName(""); setBatchDesc(""); setMsg("Batch created.");
+  }
+  function addVideo(e) {
+    e.preventDefault(); setMsg("");
+    if (!videoForm.title.trim() || !videoForm.playbackUrl.trim()) { setMsg("A video needs a title and a playback URL."); return; }
+    props.onAddVideo({ title: videoForm.title.trim(), batchId: Number(videoForm.batchId), language: videoForm.language, topic: videoForm.topic.trim() || "General", duration: Number(videoForm.duration) || 0, playbackUrl: videoForm.playbackUrl.trim(), status: videoForm.status });
+    setVideoForm({ title: "", batchId: 1, language: "Python", topic: "", duration: 600, playbackUrl: "", status: "draft" });
+    setMsg("Video added.");
+  }
+  function startEdit(v) { setEditingId(v.id); setEditForm({ title: v.title, batchId: v.batchId, language: v.language, topic: v.topic, duration: v.duration, playbackUrl: v.playbackUrl, status: v.status }); setMsg(""); }
+  function saveEdit(e) {
+    e.preventDefault(); setMsg("");
+    if (!editForm.title.trim() || !editForm.playbackUrl.trim()) { setMsg("A video needs a title and a playback URL."); return; }
+    props.onUpdateVideo(editingId, { title: editForm.title.trim(), batchId: Number(editForm.batchId), language: editForm.language, topic: editForm.topic.trim() || "General", duration: Number(editForm.duration) || 0, playbackUrl: editForm.playbackUrl.trim(), status: editForm.status });
+    setEditingId(null); setEditForm(null); setMsg("Video updated.");
+  }
+  function createStudent(e) {
+    e.preventDefault(); setMsg("");
+    if (!stuName.trim() || !stuEmail.trim() || stuPass.length < 6) { setMsg("Enter a name, email and a password of at least 6 characters."); return; }
+    if (props.users.some(function (u) { return u.email.toLowerCase() === stuEmail.trim().toLowerCase(); })) { setMsg("That email is already registered."); return; }
+    props.onCreateStudent({ name: stuName.trim(), email: stuEmail.trim(), password: stuPass, batchId: Number(stuBatch) });
+    setStuName(""); setStuEmail(""); setStuPass(""); setMsg("Student created and enrolled.");
+  }
+  function resetDemo() {
+    if (window.confirm("Reset all demo data? This restores the 16 seed lessons, the 3 batches and the 2 demo accounts, and clears all progress.")) props.onReset();
+  }
+  return (
+    <div className="wrap">
+      <h1>Admin dashboard</h1>
+      <p className="muted">Manage batches, videos and students. Changes are saved in this browser only.</p>
+      <div className="stats">
+        <div className="stat"><b>{published}</b><span>Published lessons</span></div>
+        <div className="stat"><b>{drafts}</b><span>Draft lessons</span></div>
+        <div className="stat"><b>{props.batches.length}</b><span>Batches</span></div>
+        <div className="stat"><b>{students.length}</b><span>Students</span></div>
+        <div className="stat"><b>{completions}</b><span>Lesson completions</span></div>
+      </div>
+      {msg ? <div className="okmsg">{msg}</div> : null}
+      <div className="tabs">
+        <button className={"tab" + (tab === "batches" ? " active" : "")} type="button" onClick={function () { setTab("batches"); }}>Batches</button>
+        <button className={"tab" + (tab === "videos" ? " active" : "")} type="button" onClick={function () { setTab("videos"); }}>Videos</button>
+        <button className={"tab" + (tab === "students" ? " active" : "")} type="button" onClick={function () { setTab("students"); }}>Students</button>
+      </div>
+
+      {tab === "batches" ? (
+        <div>
+          <div className="card">
+            <h2>Create a batch</h2>
+            <form onSubmit={createBatch}>
+              <div className="form-row">
+                <div><label htmlFor="nb-name">Batch name</label><input id="nb-name" value={batchName} onChange={function (e) { setBatchName(e.target.value); }} placeholder="Batch 04" required /></div>
+                <div><label htmlFor="nb-status">Status</label><select id="nb-status" value={batchStatus} onChange={function (e) { setBatchStatus(e.target.value); }}><option value="active">active</option><option value="upcoming">upcoming</option><option value="completed">completed</option><option value="archived">archived</option></select></div>
+              </div>
+              <label htmlFor="nb-desc">Description</label>
+              <input id="nb-desc" value={batchDesc} onChange={function (e) { setBatchDesc(e.target.value); }} placeholder="What this batch covers" />
+              <button className="btn" type="submit">Create batch</button>
+            </form>
+          </div>
+          <div className="card"><h2>All batches</h2>
+            {props.batches.length ? (
+              <div className="tablewrap"><table><thead><tr><th>Batch</th><th>Status</th><th>Description</th><th>Lessons</th></tr></thead><tbody>
+                {props.batches.map(function (b) {
+                  return <tr key={b.id}><td><b>{b.name}</b></td><td>{b.status}</td><td>{b.description}</td><td>{props.videos.filter(function (v) { return v.batchId === b.id; }).length}</td></tr>;
+                })}
+              </tbody></table></div>
+            ) : <p>No batches yet.</p>}
+          </div>
+        </div>
+      ) : null}
+
+      {tab === "videos" ? (
+        <div>
+          <div className="card">
+            <h2>Add a video</h2>
+            <form onSubmit={addVideo}>
+              <label htmlFor="nv-title">Title</label>
+              <input id="nv-title" value={videoForm.title} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { title: e.target.value })); }} required />
+              <div className="form-row">
+                <div><label htmlFor="nv-batch">Batch</label><select id="nv-batch" value={videoForm.batchId} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { batchId: e.target.value })); }}>{props.batches.map(function (b) { return <option key={b.id} value={b.id}>{b.name}</option>; })}</select></div>
+                <div><label htmlFor="nv-lang">Language</label><select id="nv-lang" value={videoForm.language} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { language: e.target.value })); }}><option>Python</option><option>Java</option><option>General</option></select></div>
+                <div><label htmlFor="nv-topic">Topic</label><input id="nv-topic" value={videoForm.topic} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { topic: e.target.value })); }} placeholder="Setup" /></div>
+                <div><label htmlFor="nv-dur">Duration (seconds)</label><input id="nv-dur" type="number" min="0" value={videoForm.duration} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { duration: e.target.value })); }} /></div>
+              </div>
+              <label htmlFor="nv-url">Playback URL</label>
+              <input id="nv-url" type="url" value={videoForm.playbackUrl} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { playbackUrl: e.target.value })); }} placeholder="https://…/lesson.mp4" required />
+              <label htmlFor="nv-status">Status</label>
+              <select id="nv-status" value={videoForm.status} onChange={function (e) { setVideoForm(Object.assign({}, videoForm, { status: e.target.value })); }}><option value="published">published</option><option value="draft">draft</option></select>
+              <button className="btn" type="submit">Add video</button>
+            </form>
+          </div>
+          <div className="card"><h2>All videos ({props.videos.length})</h2>
+            {props.videos.length ? (
+              <div className="tablewrap"><table><thead><tr><th>Lesson</th><th>Batch</th><th>Language</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody>
+                {props.videos.slice().sort(function (a, b) { return a.batchId - b.batchId || a.session - b.session; }).map(function (v) {
+                  return (
+                    <tr key={v.id}>
+                      <td><b>Lesson {v.session} — {v.title}</b><br /><span className="meta">{v.topic}</span></td>
+                      <td>{batchNameOf(v.batchId)}</td><td>{v.language}</td><td>{fmt(v.duration)}</td>
+                      <td><span className={"chip " + (v.status === "published" ? "pub" : "draft")}>{v.status}</span></td>
+                      <td>
+                        <div style={{ display: "flex", gap: ".35rem", flexWrap: "wrap" }}>
+                          <button className="btn ghost small" type="button" onClick={function () { props.onPlay(v); }}>Play</button>
+                          <button className="btn ghost small" type="button" onClick={function () { startEdit(v); }}>Edit</button>
+                          <button className="btn ghost small" type="button" onClick={function () { props.onTogglePublish(v.id); setMsg(v.status === "published" ? "Video unpublished (now a draft)." : "Video published."); }}>{v.status === "published" ? "Unpublish" : "Publish"}</button>
+                          <button className="btn danger small" type="button" onClick={function () { if (window.confirm("Delete '" + v.title + "'? This cannot be undone in this browser.")) { props.onDeleteVideo(v.id); setMsg("Video deleted."); } }}>Delete</button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody></table></div>
+            ) : <p>No videos yet. Add one above.</p>}
+          </div>
+          {editingId && editForm ? (
+            <div className="card">
+              <h2>Edit video</h2>
+              <form onSubmit={saveEdit}>
+                <label htmlFor="ev-title">Title</label>
+                <input id="ev-title" value={editForm.title} onChange={function (e) { setEditForm(Object.assign({}, editForm, { title: e.target.value })); }} required />
+                <div className="form-row">
+                  <div><label htmlFor="ev-batch">Batch</label><select id="ev-batch" value={editForm.batchId} onChange={function (e) { setEditForm(Object.assign({}, editForm, { batchId: e.target.value })); }}>{props.batches.map(function (b) { return <option key={b.id} value={b.id}>{b.name}</option>; })}</select></div>
+                  <div><label htmlFor="ev-lang">Language</label><select id="ev-lang" value={editForm.language} onChange={function (e) { setEditForm(Object.assign({}, editForm, { language: e.target.value })); }}><option>Python</option><option>Java</option><option>General</option></select></div>
+                  <div><label htmlFor="ev-topic">Topic</label><input id="ev-topic" value={editForm.topic} onChange={function (e) { setEditForm(Object.assign({}, editForm, { topic: e.target.value })); }} /></div>
+                  <div><label htmlFor="ev-dur">Duration (seconds)</label><input id="ev-dur" type="number" min="0" value={editForm.duration} onChange={function (e) { setEditForm(Object.assign({}, editForm, { duration: e.target.value })); }} /></div>
+                </div>
+                <label htmlFor="ev-url">Playback URL</label>
+                <input id="ev-url" type="url" value={editForm.playbackUrl} onChange={function (e) { setEditForm(Object.assign({}, editForm, { playbackUrl: e.target.value })); }} required />
+                <label htmlFor="ev-status">Status</label>
+                <select id="ev-status" value={editForm.status} onChange={function (e) { setEditForm(Object.assign({}, editForm, { status: e.target.value })); }}><option value="published">published</option><option value="draft">draft</option></select>
+                <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
+                  <button className="btn" type="submit">Save changes</button>
+                  <button className="btn ghost" type="button" onClick={function () { setEditingId(null); setEditForm(null); }}>Cancel</button>
+                </div>
+              </form>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {tab === "students" ? (
+        <div>
+          <div className="card">
+            <h2>Create a student</h2>
+            <form onSubmit={createStudent}>
+              <div className="form-row">
+                <div><label htmlFor="ns-name">Full name</label><input id="ns-name" value={stuName} onChange={function (e) { setStuName(e.target.value); }} required /></div>
+                <div><label htmlFor="ns-email">Email</label><input id="ns-email" type="email" value={stuEmail} onChange={function (e) { setStuEmail(e.target.value); }} required /></div>
+                <div><label htmlFor="ns-pass">Password (at least 6 characters)</label><input id="ns-pass" type="password" value={stuPass} onChange={function (e) { setStuPass(e.target.value); }} required /></div>
+                <div><label htmlFor="ns-batch">Enrol in batch</label><select id="ns-batch" value={stuBatch} onChange={function (e) { setStuBatch(e.target.value); }}>{props.batches.map(function (b) { return <option key={b.id} value={b.id}>{b.name}</option>; })}</select></div>
+              </div>
+              <button className="btn" type="submit">Create student</button>
+            </form>
+          </div>
+          <div className="card"><h2>Students ({students.length})</h2>
+            {students.length ? (
+              <div className="tablewrap"><table><thead><tr><th>Student</th><th>Email</th><th>Batches (enrolled + granted)</th><th>Grant extra batch</th></tr></thead><tbody>
+                {students.map(function (s) {
+                  const all = accessibleBatchIds(s);
+                  return (
+                    <tr key={s.id}>
+                      <td><b>{s.name}</b></td><td>{s.email}</td>
+                      <td>{all.length ? all.map(function (bid) {
+                        return <span key={bid} className="chip">{batchNameOf(bid)} <button type="button" aria-label={"Remove " + batchNameOf(bid)} style={{ background: "none", border: 0, cursor: "pointer", fontWeight: 800 }} onClick={function () { props.onRevokeBatch(s.id, bid); setMsg("Batch access removed for " + s.name + "."); }}>×</button></span>;
+                      }) : <span className="meta">No batch</span>}</td>
+                      <td>
+                        <div style={{ display: "flex", gap: ".35rem" }}>
+                          <select aria-label="Batch to grant" value={grantBatch[s.id] || props.batches[0].id} onChange={function (e) { setGrantBatch(Object.assign({}, grantBatch, { [s.id]: e.target.value })); }}>
+                            {props.batches.map(function (b) { return <option key={b.id} value={b.id}>{b.name}</option>; })}
+                          </select>
+                          <button className="btn ghost small" type="button" onClick={function () { props.onGrantBatch(s.id, Number(grantBatch[s.id] || props.batches[0].id)); setMsg("Batch access granted to " + s.name + "."); }}>Grant</button>
+                        </div>
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody></table></div>
+            ) : <p>No students yet.</p>}
+            <p className="meta">Grant adds an extra batch to a student. The × on a batch chip removes that batch access. A student who loses all batches sees no lessons.</p>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="card">
+        <h2>Reset demo data</h2>
+        <p>Restore the 16 seed lessons, 3 batches and 2 demo accounts, and clear all progress. Use this if the demo data gets messy.</p>
+        <button className="btn danger" type="button" onClick={resetDemo}>Reset demo data</button>
+      </div>
+    </div>
+  );
+}
+
+function App() {
+  const [state, setState] = useState(loadState);
+  const [view, setView] = useState("course");
+  const [playingId, setPlayingId] = useState(null);
+
+  useEffect(function () {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }, [state]);
+
+  const currentUser = state.users.find(function (u) { return u.id === state.currentUserId; }) || null;
+  const playing = state.videos.find(function (v) { return v.id === playingId; }) || null;
+
+  function update(patch) { setState(function (s) { return Object.assign({}, s, patch); }); }
+  function login(userId) { update({ currentUserId: userId }); setView("course"); setPlayingId(null); }
+  function logout() { update({ currentUserId: null }); setView("course"); setPlayingId(null); }
+  function register(data) {
+    const id = nextId(state.users);
+    const user = { id: id, name: data.name, email: data.email, password: data.password, role: "student", batches: [data.batchId], granted: [] };
+    setState(function (s) { return Object.assign({}, s, { users: s.users.concat([user]), currentUserId: id }); });
+    setView("course"); setPlayingId(null);
+    return id;
+  }
+  function play(lesson) {
+    if (!currentUser) return;
+    if (!canWatch(currentUser, lesson)) { setPlayingId(lesson.id); setView("player"); return; }
+    setPlayingId(lesson.id); setView("player");
+  }
+  function toggleComplete(videoId) {
+    if (!currentUser) return;
+    const key = currentUser.id + ":" + videoId;
+    setState(function (s) {
+      const p = Object.assign({}, s.progress);
+      if (p[key]) delete p[key]; else p[key] = true;
+      return Object.assign({}, s, { progress: p });
+    });
+  }
+  function markComplete(videoId) {
+    if (!currentUser) return;
+    const key = currentUser.id + ":" + videoId;
+    setState(function (s) { return Object.assign({}, s, { progress: Object.assign({}, s.progress, { [key]: true }) }); });
+  }
+  function createBatch(data) {
+    const id = nextId(state.batches);
+    const slug = data.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || ("batch-" + id);
+    setState(function (s) { return Object.assign({}, s, { batches: s.batches.concat([{ id: id, name: data.name, slug: slug, status: data.status, description: data.description }]) }); });
+  }
+  function addVideo(data) {
+    const id = nextId(state.videos);
+    const same = state.videos.filter(function (v) { return v.batchId === data.batchId; });
+    const session = same.reduce(function (m, v) { return Math.max(m, v.session); }, 0) + 1;
+    setState(function (s) { return Object.assign({}, s, { videos: s.videos.concat([Object.assign({ id: id, session: session }, data)]) }); });
+  }
+  function updateVideo(id, data) {
+    setState(function (s) { return Object.assign({}, s, { videos: s.videos.map(function (v) { return v.id === id ? Object.assign({}, v, data) : v; }) }); });
+  }
+  function deleteVideo(id) {
+    setState(function (s) {
+      const p = Object.assign({}, s.progress);
+      Object.keys(p).forEach(function (k) { if (k.split(":")[1] === String(id)) delete p[k]; });
+      return Object.assign({}, s, { videos: s.videos.filter(function (v) { return v.id !== id; }), progress: p });
+    });
+    if (playingId === id) { setPlayingId(null); setView("course"); }
+  }
+  function togglePublish(id) {
+    setState(function (s) { return Object.assign({}, s, { videos: s.videos.map(function (v) { return v.id === id ? Object.assign({}, v, { status: v.status === "published" ? "draft" : "published" }) : v; }) }); });
+  }
+  function createStudent(data) {
+    const id = nextId(state.users);
+    setState(function (s) { return Object.assign({}, s, { users: s.users.concat([{ id: id, name: data.name, email: data.email, password: data.password, role: "student", batches: [data.batchId], granted: [] }]) }); });
+  }
+  function grantBatch(userId, batchId) {
+    setState(function (s) { return Object.assign({}, s, { users: s.users.map(function (u) {
+      if (u.id !== userId) return u;
+      const all = accessibleBatchIds(u);
+      if (all.indexOf(batchId) !== -1) return u;
+      return Object.assign({}, u, { granted: (u.granted || []).concat([batchId]) });
+    }) }); });
+  }
+  function revokeBatch(userId, batchId) {
+    setState(function (s) { return Object.assign({}, s, { users: s.users.map(function (u) {
+      if (u.id !== userId) return u;
+      return Object.assign({}, u, { batches: (u.batches || []).filter(function (b) { return b !== batchId; }), granted: (u.granted || []).filter(function (b) { return b !== batchId; }) });
+    }) }); });
+  }
+  function resetAll() { const fresh = seedState(); setState(fresh); setView("course"); setPlayingId(null); }
+
+  if (!currentUser) {
+    return (
+      <div>
+        <header className="site-header"><div className="headwrap"><span className="brand">LMS <span>Python &amp; Java</span></span></div></header>
+        <Login users={state.users} batches={state.batches} onLogin={login} onRegister={register} />
+        <footer className="wrap">React-style LMS, one file, no server. Code: github.com/AchinthaBro/lms-php-infinityfree</footer>
+      </div>
+    );
+  }
+  return (
+    <div>
+      <header className="site-header">
+        <div className="headwrap">
+          <span className="brand">LMS <span>Python &amp; Java</span></span>
+          <div className="who">
+            <span><b>{currentUser.name}</b> · {currentUser.role}</span>
+            {currentUser.role === "admin" ? <button className="btn ghost small" type="button" onClick={function () { setView("admin"); setPlayingId(null); }}>Admin</button> : null}
+            {currentUser.role === "student" ? <button className="btn ghost small" type="button" onClick={function () { setView("course"); setPlayingId(null); }}>My Course</button> : null}
+            <button className="btn ghost small" type="button" onClick={logout}>Log out</button>
+          </div>
+        </div>
+      </header>
+      <div className="wrap"><div className="banner"><strong>React demo on GitHub Pages</strong> — data is saved only in this browser (localStorage). No server, no shared database.</div></div>
+      {view === "player" ? (
+        <Player user={currentUser} lesson={playing} videos={state.videos} batches={state.batches} progress={state.progress} onBack={function () { setView(currentUser.role === "admin" ? "admin" : "course"); setPlayingId(null); }} onPlay={play} onComplete={markComplete} onToggleComplete={toggleComplete} />
+      ) : view === "admin" && currentUser.role === "admin" ? (
+        <Admin users={state.users} batches={state.batches} videos={state.videos} progress={state.progress} onPlay={play} onCreateBatch={createBatch} onAddVideo={addVideo} onUpdateVideo={updateVideo} onDeleteVideo={deleteVideo} onTogglePublish={togglePublish} onCreateStudent={createStudent} onGrantBatch={grantBatch} onRevokeBatch={revokeBatch} onReset={resetAll} />
+      ) : (
+        <StudentCourse user={currentUser} batches={state.batches} videos={state.videos} progress={state.progress} onPlay={play} />
+      )}
+      <footer className="wrap">React-style LMS, one file, no server. Sample videos are public Google sample clips, to be replaced with real lesson recordings.</footer>
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<App />);
 </script>
 </body>
 </html>
