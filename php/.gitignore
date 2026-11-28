@@ -1,0 +1,5 @@
+# Generated / private — never commit
+config.php
+*.log
+.DS_Store
+Thumbs.db

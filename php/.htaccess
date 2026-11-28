@@ -1,0 +1,34 @@
+# LMS Video Module — Apache / InfinityFree .htaccess
+# Plain PHP/MySQL, no framework. Safe on InfinityFree's Apache.
+
+# 1. Never serve config.php (database password + APP_SECRET) or any
+#    other private file, even if someone guesses the URL.
+<Files "config.php">
+    Require all denied
+</Files>
+<FilesMatch "^(config\.php|\.env|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+# 2. No directory listing: a visitor must not be able to browse
+#    includes/, database/ or assets/ as a file list.
+Options -Indexes
+
+# 3. Hide the installer and raw schema from casual browsing after
+#    install (setup.php refuses to run while config.php exists, and
+#    should be deleted after install — see README_INFINITYFREE.md).
+#    (Left commented: uncomment after a successful install if you
+#    prefer setup.php to be unreachable rather than merely refusing.)
+# <Files "setup.php">
+#     Require all denied
+# </Files>
+
+# 4. Default document + sane PHP defaults for the player.
+#    php_value only works under mod_php; InfinityFree often runs PHP
+#    via FPM, where an bare php_value line would cause a 500 error —
+#    so it is guarded by IfModule and safely ignored otherwise.
+DirectoryIndex index.php index.html
+<IfModule mod_php.c>
+    php_value session.cookie_httponly 1
+    php_value session.cookie_samesite "Lax"
+</IfModule>
