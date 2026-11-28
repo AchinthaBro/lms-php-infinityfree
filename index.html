@@ -5,70 +5,168 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LMS — Python &amp; Java</title>
 <meta name="description" content="LMS for a beginner Python & Java course. Batch 01, 02 and 03. React-style single file, data saved only in this browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f7;--surface:#fff;--surface2:#f8fafc;--ink:#0f2040;--ink2:#1c2b45;--muted:#5b6b82;--border:#dbe3ee;--accent:#2563eb;--accent-dark:#1d4ed8;--accent-soft:#dbeafe;--navy:#0f2040;--success:#15803d;--success-bg:#dcfce7;--danger:#b91c1c;--danger-bg:#fee2e2;--warn:#92400e;--warn-bg:#fef3c7;--radius:14px;--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
-a{color:var(--accent)}img,video{max-width:100%}
-h1,h2,h3{line-height:1.25;margin:0 0 .5rem}h1{font-size:1.6rem}h2{font-size:1.25rem}h3{font-size:1.05rem}
+:root{
+  --bg:#F6F7FB; --surface:#FFFFFF; --surface2:#F8FAFC; --ink:#0B1220; --ink2:#1E293B;
+  --muted:#64748B; --muted2:#94A3B8; --border:#E5E7EB; --border-strong:#D1D5DB;
+  --accent:#6366F1; --accent2:#2563EB; --cyan:#06B6D4; --navy:#0B1220; --navy2:#0F2040;
+  --grad:linear-gradient(135deg,#6366F1 0%,#2563EB 55%,#06B6D4 100%);
+  --grad-soft:linear-gradient(135deg,#EEF2FF 0%,#DBEAFE 55%,#CFFAFE 100%);
+  --success:#059669; --success-bg:#D1FAE5; --danger:#DC2626; --danger-bg:#FEE2E2;
+  --warn:#D97706; --warn-bg:#FEF3C7;
+  --radius:16px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(11,18,32,.05),0 4px 16px rgba(11,18,32,.06);
+  --shadow-lg:0 8px 32px rgba(11,18,32,.12);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+a{color:var(--accent2);text-decoration:none}a:hover{text-decoration:underline}
+img,video{max-width:100%}
+h1,h2,h3{line-height:1.15;margin:0 0 .5rem;letter-spacing:-.02em;font-weight:800;color:var(--ink)}
+h1{font-size:clamp(1.75rem,4vw,2.25rem);letter-spacing:-.03em}
+h2{font-size:1.3rem}h3{font-size:1.08rem}
 p{margin:.25rem 0 .75rem}button{font-family:inherit}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
-.site-header{background:linear-gradient(135deg,#0f2040,#16305e 70%,#1e3a6e);color:#f1f5f9;padding:.7rem 0;position:sticky;top:0;z-index:30}
-.headwrap{max-width:1120px;margin:0 auto;padding:.25rem 1rem;display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1.15rem;color:#fff;text-decoration:none}
-.brand span{color:#93c5fd}
-.who{margin-left:auto;display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;color:#cbd5e1;font-size:.92rem}
+:focus-visible{outline:3px solid rgba(99,102,241,.45);outline-offset:2px;border-radius:8px}
+::selection{background:#C7D2FE}
+
+/* ---- Header: deep navy, sticky, modern ---- */
+.site-header{background:rgba(11,18,32,.96);backdrop-filter:blur(12px);color:#F1F5F9;padding:.65rem 0;position:sticky;top:0;z-index:30;border-bottom:1px solid rgba(255,255,255,.08)}
+.headwrap{max-width:1180px;margin:0 auto;padding:.25rem 1.25rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.brand{font-weight:800;font-size:1.2rem;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.6rem;letter-spacing:-.02em}
+.brand:hover{text-decoration:none}
+.brand-mark{width:2.35rem;height:2.35rem;border-radius:11px;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:1rem;font-weight:800;box-shadow:0 4px 14px rgba(99,102,241,.45)}
+.brand span{background:linear-gradient(90deg,#A5B4FC,#93C5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.who{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;color:#CBD5E1;font-size:.92rem}
 .who b{color:#fff}
-.wrap{max-width:1120px;margin:0 auto;padding:1rem}
-.banner{background:var(--warn-bg);border:1px solid #fde68a;color:var(--warn);border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0}
-.banner strong{color:#78350f}
-.notice{background:var(--accent-soft);border:1px solid #bfdbfe;color:var(--ink2);border-radius:var(--radius);padding:.8rem 1rem;margin:1rem 0}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:0 1px 3px rgba(15,32,64,.1),0 4px 14px rgba(15,32,64,.06);padding:1rem 1.1rem;margin-bottom:1rem}
-.btn{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:.65rem 1rem;font-size:1rem;cursor:pointer;min-height:44px;font-weight:700}
-.btn:hover{background:var(--accent-dark)}
-.btn.ghost{background:#fff;color:var(--accent);border:1px solid var(--border)}
-.btn.danger{background:var(--danger)}
-.btn.small{padding:.4rem .7rem;min-height:36px;font-size:.9rem}
-.btn:disabled{opacity:.55;cursor:not-allowed}
-input,select,textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fff;color:var(--ink);margin:.25rem 0 .75rem}
-label{font-weight:700;font-size:.92rem;display:block}
-.form-row{display:grid;grid-template-columns:1fr;gap:0 .75rem}
+.user-chip{display:inline-flex;align-items:center;gap:.55rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:.3rem .8rem .3rem .3rem}
+.avatar{width:2rem;height:2rem;border-radius:50%;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;flex:0 0 auto}
+.who .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+.who .btn.ghost:hover{background:rgba(255,255,255,.16)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:1.25rem}
+.banner{background:linear-gradient(135deg,#FFFBEB,#FEF3C7);border:1px solid #FDE68A;color:#92400E;border-radius:var(--radius);padding:.85rem 1.1rem;margin:1rem 0;font-size:.95rem}
+.banner strong{color:#78350F}
+.notice{background:var(--grad-soft);border:1px solid #BFDBFE;color:var(--ink2);border-radius:var(--radius);padding:.85rem 1.1rem;margin:1rem 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:1.25rem 1.35rem;margin-bottom:1.1rem}
+.card h2:first-child{margin-top:0}
+
+/* ---- Buttons & inputs ---- */
+.btn{background:var(--grad);color:#fff;border:0;border-radius:var(--radius-sm);padding:.7rem 1.15rem;font-size:1rem;cursor:pointer;min-height:44px;font-weight:700;letter-spacing:-.01em;box-shadow:0 4px 14px rgba(99,102,241,.3);transition:transform .15s ease,box-shadow .15s ease,filter .15s ease}
+.btn:hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 6px 20px rgba(99,102,241,.35)}
+.btn:active{transform:translateY(0)}
+.btn.ghost{background:#fff;color:var(--accent2);border:1px solid var(--border-strong);box-shadow:none}
+.btn.ghost:hover{background:#F8FAFC;box-shadow:var(--shadow)}
+.btn.danger{background:linear-gradient(135deg,#EF4444,#DC2626);box-shadow:0 4px 14px rgba(220,38,38,.3)}
+.btn.small{padding:.45rem .8rem;min-height:38px;font-size:.9rem}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+input,select,textarea{width:100%;padding:.7rem .9rem;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-size:1rem;background:#fff;color:var(--ink);margin:.25rem 0 .75rem;font-family:inherit;transition:border-color .15s ease,box-shadow .15s ease}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 4px rgba(99,102,241,.15)}
+label{font-weight:700;font-size:.9rem;display:block;color:var(--ink2)}
+.form-row{display:grid;grid-template-columns:1fr;gap:0 .85rem}
 @media(min-width:640px){.form-row{grid-template-columns:1fr 1fr}}
-.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem;margin:1rem 0}
+
+/* ---- Stats ---- */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:.85rem;margin:1rem 0}
 @media(min-width:640px){.stats{grid-template-columns:repeat(4,1fr)}}
-.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.9rem}
-.stat b{font-size:1.5rem;display:block}.stat span{color:var(--muted);font-size:.9rem}
+@media(min-width:960px){.stats{grid-template-columns:repeat(5,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.15rem}
+.stat b{font-size:1.65rem;display:block;letter-spacing:-.03em;line-height:1.1}
+.stat span{color:var(--muted);font-size:.88rem}
+.stat-ico{width:2.4rem;height:2.4rem;border-radius:11px;background:var(--grad-soft);display:inline-flex;align-items:center;justify-content:center;margin-bottom:.45rem;color:var(--accent2)}
+.stat-ico svg{width:1.25rem;height:1.25rem}
+
+/* ---- Hero (student course) ---- */
+.hero{background:linear-gradient(120deg,#0B1220 0%,#1E1B4B 45%,#1D4ED8 100%);color:#fff;border-radius:20px;padding:1.6rem 1.7rem;margin:1.1rem 0;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-70px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,.45),transparent 65%)}
+.hero-eyebrow{font-size:.8rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#A5B4FC}
+.hero h2{color:#fff;font-size:clamp(1.35rem,3.5vw,1.8rem);margin:.35rem 0 .3rem;letter-spacing:-.025em}
+.hero p{color:#CBD5E1;margin:0 0 1rem;max-width:34rem}
+.hero .btn{background:#fff;color:#1E1B4B;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.hero .btn:hover{filter:none}
+.progress-track{height:10px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:.6rem 0 .4rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,#6366F1,#06B6D4);border-radius:999px;transition:width .4s ease}
+.hero-meta{font-size:.9rem;color:#CBD5E1}
+.progress-track.light{background:#E5E7EB}
+.progress-track.light .progress-fill{background:var(--grad)}
+
+/* ---- Tabs & controls ---- */
 .tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}
-.tab{border:1px solid var(--border);background:#fff;color:var(--ink);border-radius:999px;padding:.6rem 1rem;font-size:1rem;cursor:pointer;min-height:44px}
-.tab.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.controls{display:flex;gap:.5rem;flex-wrap:wrap;margin:.5rem 0 1rem}
+.tab{border:1.5px solid var(--border);background:#fff;color:var(--ink2);border-radius:999px;padding:.6rem 1.05rem;font-size:.95rem;cursor:pointer;min-height:44px;font-weight:600;transition:all .15s ease}
+.tab:hover{border-color:var(--accent)}
+.tab.active{background:var(--grad);border-color:transparent;color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(99,102,241,.3)}
+.controls{display:flex;gap:.6rem;flex-wrap:wrap;margin:.5rem 0 1rem}
 .controls input,.controls select{flex:1;min-width:160px;margin:0}
-.grid{display:grid;grid-template-columns:1fr;gap:.9rem}
+.grid{display:grid;grid-template-columns:1fr;gap:1rem}
 @media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
-.lesson{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:0 1px 3px rgba(15,32,64,.1);display:flex;flex-direction:column;gap:.5rem}
-.lesson p{color:var(--muted);font-size:.95rem;flex:1}
-.chip{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:999px;padding:.15rem .6rem;font-size:.8rem;font-weight:700;margin-right:.3rem}
+
+/* ---- Lesson cards with gradient thumbnails ---- */
+.lesson{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.55rem;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.lesson:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.lesson .lesson-body{padding:0 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.lesson p{color:var(--muted);font-size:.94rem;flex:1;margin:0}
+.thumb{position:relative;height:132px;display:flex;align-items:flex-end;justify-content:space-between;padding:.9rem 1rem;color:#fff;overflow:hidden}
+.thumb::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 15%,rgba(255,255,255,.35),transparent 45%)}
+.thumb-py{background:linear-gradient(135deg,#2563EB 0%,#06B6D4 60%,#059669 100%)}
+.thumb-java{background:linear-gradient(135deg,#EA580C 0%,#DC2626 60%,#7C3AED 100%)}
+.thumb-gen{background:linear-gradient(135deg,#7C3AED 0%,#6366F1 60%,#2563EB 100%)}
+.thumb-num{font-size:2.6rem;font-weight:800;letter-spacing:-.04em;line-height:1;opacity:.95;position:relative}
+.thumb-play{width:3rem;height:3rem;border-radius:50%;background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.6);backdrop-filter:blur(4px);display:inline-flex;align-items:center;justify-content:center;position:relative}
+.thumb-play svg{width:1.3rem;height:1.3rem;margin-left:2px}
+.thumb-dur{position:absolute;top:.7rem;right:.7rem;background:rgba(11,18,32,.65);border-radius:999px;padding:.2rem .6rem;font-size:.78rem;font-weight:700}
+.chip{display:inline-block;background:#EEF2FF;color:#4338CA;border-radius:999px;padding:.2rem .65rem;font-size:.78rem;font-weight:700;margin-right:.3rem}
 .chip.draft{background:var(--warn-bg);color:var(--warn)}
 .chip.done{background:var(--success-bg);color:var(--success)}
 .chip.pub{background:var(--success-bg);color:var(--success)}
 .meta{font-size:.88rem;color:var(--muted)}
-.player video{width:100%;border-radius:10px;background:#000;display:block}
-.playlist{list-style:none;margin:.75rem 0 0;padding:0}
-.playlist li{padding:.55rem .2rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;gap:.5rem;align-items:center}
-.playlist button{background:none;border:0;color:var(--accent);font-size:1rem;cursor:pointer;text-align:left;padding:0}
+.lesson .btn{margin-top:.35rem}
+
+/* ---- Login ---- */
+.login-hero{background:linear-gradient(120deg,#0B1220,#1E1B4B 50%,#1D4ED8);color:#fff;border-radius:20px;padding:1.7rem 1.8rem;margin:1rem 0;box-shadow:var(--shadow-lg)}
+.login-hero h1{color:#fff;margin:.3rem 0 .4rem}
+.login-hero p{color:#CBD5E1;max-width:36rem}
+.login-hero .hero-stats{display:flex;gap:1.6rem;flex-wrap:wrap;margin-top:1rem}
+.login-hero .hero-stats b{display:block;font-size:1.4rem;letter-spacing:-.02em}
+.login-hero .hero-stats span{font-size:.85rem;color:#A5B4FC}
+.demo-box{background:var(--surface2);border:1px dashed var(--border-strong);border-radius:var(--radius);padding:.9rem 1.1rem;margin:.85rem 0;font-size:.92rem}
+.demo-box code{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.05rem .35rem;font-size:.85rem}
+
+/* ---- Player ---- */
+.player video{width:100%;border-radius:16px;background:#000;display:block;box-shadow:var(--shadow-lg)}
+.player-layout{display:grid;grid-template-columns:1fr;gap:1.25rem}
+@media(min-width:900px){.player-layout{grid-template-columns:minmax(0,1fr) 320px}}
+.player-side{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:1rem}
+.player-side h2{font-size:1.05rem;margin-top:0}
+.playlist{list-style:none;margin:.5rem 0 0;padding:0}
+.playlist li{padding:.6rem .7rem;border:1px solid transparent;border-radius:var(--radius-sm);display:flex;justify-content:space-between;gap:.6rem;align-items:center;transition:background .15s ease}
+.playlist li:hover{background:#fff}
+.playlist li.current{background:#fff;border-color:#C7D2FE;box-shadow:var(--shadow)}
+.playlist button{background:none;border:0;color:var(--accent2);font-size:.95rem;cursor:pointer;text-align:left;padding:0;font-weight:600}
 .playlist li.current button{font-weight:800;color:var(--ink)}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:.55rem .5rem;border-bottom:1px solid var(--border);vertical-align:top}
-th{color:var(--muted)}
-.error{background:var(--danger-bg);color:var(--danger);border-radius:10px;padding:.7rem .9rem;margin:.5rem 0;font-weight:600}
-.okmsg{background:var(--success-bg);color:var(--success);border-radius:10px;padding:.7rem .9rem;margin:.5rem 0;font-weight:600}
+.playlist .meta{white-space:nowrap}
+
+/* ---- Tables / admin ---- */
+.tablewrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--radius);margin-top:.5rem}
+table{width:100%;border-collapse:collapse;font-size:.95rem;background:#fff}
+th,td{text-align:left;padding:.7rem .75rem;border-bottom:1px solid var(--border);vertical-align:middle}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:#F8FAFC}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em;background:var(--surface2)}
+.error{background:var(--danger-bg);color:var(--danger);border-radius:var(--radius-sm);padding:.7rem .9rem;margin:.5rem 0;font-weight:600}
+.okmsg{background:var(--success-bg);color:var(--success);border-radius:var(--radius-sm);padding:.7rem .9rem;margin:.5rem 0;font-weight:600}
 .ring{display:flex;align-items:center;gap:.75rem}
 .ring svg{flex:0 0 auto}
-footer{color:var(--muted);font-size:.9rem;padding:1rem 0 2rem}
-.demo-box{background:var(--surface2);border:1px dashed var(--border);border-radius:var(--radius);padding:.8rem 1rem;margin:.75rem 0;font-size:.92rem}
-.demo-box code{background:#fff;border:1px solid var(--border);border-radius:6px;padding:.05rem .35rem}
+footer{color:var(--muted);font-size:.9rem;padding:1rem 0 2rem;text-align:center}
+@media(max-width:640px){
+  .wrap{padding:1rem}
+  .card{padding:1.1rem}
+  .hero{padding:1.3rem 1.2rem}
+  .headwrap{padding:.25rem 1rem}
+}
 </style>
 </head>
 <body>
@@ -144,7 +242,8 @@ function ProgressRing(props) {
     <div className="ring">
       <svg width="64" height="64" viewBox="0 0 64 64" aria-label={pct + "% complete"}>
         <circle cx="32" cy="32" r={r} fill="none" stroke="#dbe3ee" strokeWidth="7" />
-        <circle cx="32" cy="32" r={r} fill="none" stroke="#2563eb" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 32 32)" />
+        <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="#6366F1" /><stop offset="100%" stopColor="#06B6D4" /></linearGradient></defs>
+        <circle cx="32" cy="32" r={r} fill="none" stroke="url(#ringGrad)" strokeWidth="7" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform="rotate(-90 32 32)" />
         <text x="32" y="36" textAnchor="middle" fontSize="13" fontWeight="700" fill="#0f2040">{pct}%</text>
       </svg>
       <div><b>{props.done} / {props.total} completed</b><div className="meta">{props.label || ""}</div></div>
@@ -154,17 +253,25 @@ function ProgressRing(props) {
 
 function LessonCard(props) {
   const lesson = props.lesson, batchName = props.batchName, done = props.done;
+  const thumbClass = lesson.language === "Python" ? "thumb-py" : lesson.language === "Java" ? "thumb-java" : "thumb-gen";
   return (
     <article className="lesson">
-      <div>
-        <span className="chip">{lesson.language}</span>
-        <span className="chip">{lesson.topic}</span>
-        {done ? <span className="chip done">Completed</span> : null}
+      <div className={"thumb " + thumbClass}>
+        <span className="thumb-num">{String(lesson.session).padStart(2, "0")}</span>
+        <span className="thumb-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 5v14l11-7z" fill="#fff" /></svg></span>
+        <span className="thumb-dur">{fmt(lesson.duration)}</span>
       </div>
-      <h3>Lesson {lesson.session} — {lesson.title}</h3>
-      <p>{lesson.description}</p>
-      <div className="meta">{batchName} · {fmt(lesson.duration)} · Sample video</div>
-      <button className="btn" type="button" onClick={function () { props.onPlay(lesson); }}>Play lesson</button>
+      <div className="lesson-body">
+        <div>
+          <span className="chip">{lesson.language}</span>
+          <span className="chip">{lesson.topic}</span>
+          {done ? <span className="chip done">Completed</span> : null}
+        </div>
+        <h3>Lesson {lesson.session} — {lesson.title}</h3>
+        <p>{lesson.description}</p>
+        <div className="meta">{batchName} · {fmt(lesson.duration)} · Sample video</div>
+        <button className="btn" type="button" onClick={function () { props.onPlay(lesson); }}>Play lesson</button>
+      </div>
     </article>
   );
 }
@@ -199,8 +306,13 @@ function Login(props) {
   return (
     <div className="wrap">
       <div className="banner"><strong>React demo on GitHub Pages</strong> — data is saved only in this browser (localStorage). No server, no shared database. A student on another phone will not see your progress or your new videos.</div>
-      <h1>LMS — Python &amp; Java</h1>
-      <p className="muted">Beginner programming course. Batch 01, Batch 02 and Batch 03. Students only see lessons from batches they are enrolled in.</p>
+      <div className="login-hero">
+        <div className="hero-eyebrow">Python &amp; Java · Beginner course</div>
+        <h1>Learn to code, one lesson at a time.</h1>
+        <p>Batch-based video lessons for complete beginners — Python foundations, Java, and object-oriented programming.</p>
+        <div className="hero-stats"><div><b>16</b><span>lessons</span></div><div><b>3</b><span>batches</span></div><div><b>13</b><span>published</span></div></div>
+      </div>
+      <p className="muted">Students only see lessons from batches they are enrolled in.</p>
       <div className="card" style={{ maxWidth: 560 }}>
         <div className="tabs">
           <button className={"tab" + (mode === "login" ? " active" : "")} type="button" onClick={function () { setMode("login"); setError(""); }}>Log in</button>
@@ -272,6 +384,8 @@ function StudentCourse(props) {
   const doneCount = batchVideos.filter(function (v) { return props.progress[user.id + ":" + v.id]; }).length;
   const totalDone = props.videos.filter(function (v) { return v.status === "published" && allowed.indexOf(v.batchId) !== -1 && props.progress[user.id + ":" + v.id]; }).length;
   const totalVisible = props.videos.filter(function (v) { return v.status === "published" && allowed.indexOf(v.batchId) !== -1; }).length;
+  const overallPct = totalVisible ? Math.round((totalDone / totalVisible) * 100) : 0;
+  const nextLesson = props.videos.filter(function (v) { return v.status === "published" && allowed.indexOf(v.batchId) !== -1 && !props.progress[user.id + ":" + v.id]; }).sort(function (a, b) { return a.batchId - b.batchId || a.session - b.session; })[0] || null;
   if (!myBatches.length) {
     return (<div className="wrap"><div className="card"><h2>No batch yet</h2><p>You are not enrolled in any batch. Ask the admin to enrol you, or log out and register again with a batch.</p></div></div>);
   }
@@ -285,6 +399,20 @@ function StudentCourse(props) {
         <div className="stat"><b>{totalDone}</b><span>Completed</span></div>
         <div className="stat"><b>{myBatches.length}</b><span>Your batches</span></div>
         <div className="stat"><ProgressRing done={doneCount} total={batchVideos.length} label={activeName} /></div>
+      </div>
+      <div className="hero">
+        <div className="hero-eyebrow">Continue learning</div>
+        {nextLesson ? (
+          <div>
+            <h2>Up next: Lesson {nextLesson.session} — {nextLesson.title}</h2>
+            <p>{nextLesson.description}</p>
+            <button className="btn" type="button" onClick={function () { props.onPlay(nextLesson); }}>Play next lesson</button>
+          </div>
+        ) : (
+          <div><h2>All caught up — great work!</h2><p>You have completed every lesson available to you. Check back when the admin publishes new lessons.</p></div>
+        )}
+        <div className="progress-track" style={{ marginTop: "1.1rem" }}><div className="progress-fill" style={{ width: overallPct + "%" }}></div></div>
+        <div className="hero-meta">{totalDone} of {totalVisible} lessons complete · {overallPct}%</div>
       </div>
       <div className="tabs" role="tablist" aria-label="Your batches">
         {myBatches.map(function (b) {
@@ -345,6 +473,8 @@ function Player(props) {
         <h1>Lesson {lesson.session} — {lesson.title}</h1>
         <p className="meta">{batch.name || ""} · {lesson.language} · {lesson.topic} · {fmt(lesson.duration)} · {lesson.status}</p>
         <video key={lesson.id} controls playsInline preload="metadata" src={lesson.playbackUrl} onEnded={function () { props.onComplete(lesson.id); }}></video>
+        <div className="progress-track light" style={{ marginTop: ".7rem" }}><div className="progress-fill" style={{ width: (playlist.length ? Math.round((playlist.filter(function (v) { return props.progress[user.id + ":" + v.id]; }).length / playlist.length) * 100) : 0) + "%" }}></div></div>
+        <p className="meta">{playlist.filter(function (v) { return props.progress[user.id + ":" + v.id]; }).length} of {playlist.length} lessons in this batch complete</p>
         <p>{lesson.description}</p>
         <p className="meta">Sample video — replace the playback URL with the real lesson recording in Admin &gt; Videos.</p>
         <div style={{ display: "flex", gap: ".5rem", flexWrap: "wrap" }}>
@@ -385,6 +515,16 @@ function Admin(props) {
   const [stuPass, setStuPass] = useState("");
   const [stuBatch, setStuBatch] = useState(1);
   const [grantBatch, setGrantBatch] = useState({});
+  const [videoSearch, setVideoSearch] = useState("");
+  const [videoFilter, setVideoFilter] = useState("");
+  const filteredVideos = props.videos.slice().sort(function (a, b) { return a.batchId - b.batchId || a.session - b.session; }).filter(function (v) {
+    if (videoFilter && v.status !== videoFilter) return false;
+    if (videoSearch) {
+      const q = videoSearch.toLowerCase();
+      if ((v.title + " " + v.topic + " " + v.language).toLowerCase().indexOf(q) === -1) return false;
+    }
+    return true;
+  });
 
   const published = props.videos.filter(function (v) { return v.status === "published"; }).length;
   const drafts = props.videos.filter(function (v) { return v.status === "draft"; }).length;
@@ -427,11 +567,11 @@ function Admin(props) {
       <h1>Admin dashboard</h1>
       <p className="muted">Manage batches, videos and students. Changes are saved in this browser only.</p>
       <div className="stats">
-        <div className="stat"><b>{published}</b><span>Published lessons</span></div>
-        <div className="stat"><b>{drafts}</b><span>Draft lessons</span></div>
-        <div className="stat"><b>{props.batches.length}</b><span>Batches</span></div>
-        <div className="stat"><b>{students.length}</b><span>Students</span></div>
-        <div className="stat"><b>{completions}</b><span>Lesson completions</span></div>
+        <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M8 5v14l11-7z" fill="currentColor" stroke="none" /></svg></span><b>{published}</b><span>Published lessons</span></div>
+        <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path d="M14 2v6h6" /></svg></span><b>{drafts}</b><span>Draft lessons</span></div>
+        <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2l9 5-9 5-9-5 9-5z" /><path d="M3 12l9 5 9-5" /><path d="M3 17l9 5 9-5" /></svg></span><b>{props.batches.length}</b><span>Batches</span></div>
+        <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" /><path d="M16 3.13a4 4 0 0 1 0 7.75" /></svg></span><b>{students.length}</b><span>Students</span></div>
+        <div className="stat"><span className="stat-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4L12 14.01l-3-3" /></svg></span><b>{completions}</b><span>Lesson completions</span></div>
       </div>
       {msg ? <div className="okmsg">{msg}</div> : null}
       <div className="tabs">
@@ -487,9 +627,16 @@ function Admin(props) {
             </form>
           </div>
           <div className="card"><h2>All videos ({props.videos.length})</h2>
-            {props.videos.length ? (
+            <div className="controls">
+              <input type="search" placeholder="Search videos…" aria-label="Search videos" value={videoSearch} onChange={function (e) { setVideoSearch(e.target.value); }} />
+              <select aria-label="Filter by status" value={videoFilter} onChange={function (e) { setVideoFilter(e.target.value); }}>
+                <option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option>
+              </select>
+            </div>
+            <p className="meta">{filteredVideos.length} of {props.videos.length} videos shown</p>
+            {filteredVideos.length ? (
               <div className="tablewrap"><table><thead><tr><th>Lesson</th><th>Batch</th><th>Language</th><th>Duration</th><th>Status</th><th>Actions</th></tr></thead><tbody>
-                {props.videos.slice().sort(function (a, b) { return a.batchId - b.batchId || a.session - b.session; }).map(function (v) {
+                {filteredVideos.map(function (v) {
                   return (
                     <tr key={v.id}>
                       <td><b>Lesson {v.session} — {v.title}</b><br /><span className="meta">{v.topic}</span></td>
@@ -507,7 +654,7 @@ function Admin(props) {
                   );
                 })}
               </tbody></table></div>
-            ) : <p>No videos yet. Add one above.</p>}
+            ) : <p>{props.videos.length ? "No videos match your search or filter." : "No videos yet. Add one above."}</p>}
           </div>
           {editingId && editForm ? (
             <div className="card">
